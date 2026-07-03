@@ -1,0 +1,57 @@
+# Abbreviations
+
+  - **AR:** Administrative Records
+
+  - **B**: Non-probability Sample
+
+  - **CAPI**: Computer-Assisted Personal Interviewing
+
+  - **CAWI**: Computer-Assisted Web Interviewing
+
+  - **CI**: Confidence Interval
+
+  - **CNV**: Live Birth Certificate (*Certificado de Nacido Vivo*)
+
+  - **CV**: Coefficient of Variation
+
+  - **DR**: Doubly Robust Estimator
+
+  - **ECH**: Continuous Household Survey (*Encuesta Continua de Hogares*)
+
+  - **FPC**: Finite Population Correction Factor
+
+  - **INE**: National Institute of Statistics (*Instituto Nacional de Estadística*)
+
+  - **IPW**: Inverse Probability Weighting
+
+  - **LRBM**: Linkage Rate-Based Model
+
+  - **MAR**: Missing at Random
+
+  - **MB**: Model-Based Estimator
+
+  - **MIDES**: Ministry of Social Development (*Ministerio de Desarrollo Social*)
+
+  - **MCAR**: Missing Completely at Random.
+
+  - **MNAR:** Non-Ignorable or Missing Not at Random
+
+  - **MSE**: Mean Squared Error
+
+  - **NRR**: Non-response Rate
+
+  - **NSO**: National Statistical Office
+
+  - **PES**: Post-Enumeration Survey
+
+  - **PSU**: Primary Sampling Unit
+
+  - **RR**: Response Rate
+
+  - **SE**: Standard Error
+
+  - **U:** Census Target Population (*Universe of Study*)
+
+  - **UBN:** Unmet Basic Needs
+
+  - **UTE:** State-owned Power Utility (*Administración Nacional de Usinas y Trasmisiones Eléctricas*)

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3. Empirical Diagnosis of Census Undercoverage – A Weighting Framework for the 2023 Population and Housing Census</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./04-correction-strategy.html" rel="next">
+<link href="./02-census-undercoverage.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-55544a950d4a6817c1b28e0108067c53.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a058bdfa994861451361c7953b69bd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-empirical-diagnosis.html"><span class="chapter-title">3. Empirical Diagnosis of Census Undercoverage</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Weighting Framework for the 2023 Population and Housing Census</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1. Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-census-undercoverage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2. Census undercoverage</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-empirical-diagnosis.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">3. Empirical Diagnosis of Census Undercoverage</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-correction-strategy.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4. Census Undercoverage Correction Strategy</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-impact.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5. Impact of the Weighting Framework on Census Indicators</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-quality-measures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6. Quality Measures for Census Estimates</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-assumptions-limitations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7. Assumptions and Limitations of the Weighting Framework</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-user-guide-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8. User Guide for Microdata and Variance Estimation in R</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-glossary.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9. Glossary of Terms and Methodological Concepts</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-abbreviations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Abbreviations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-references.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#undercoverage-estimation-at-the-census-segment-level" id="toc-undercoverage-estimation-at-the-census-segment-level" class="nav-link active" data-scroll-target="#undercoverage-estimation-at-the-census-segment-level">3.1. Undercoverage Estimation at the Census Segment Level</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">3. Empirical Diagnosis of Census Undercoverage</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The weighting framework developed for the 2023 Census is applied exclusively to effectively enumerated households and their members. The non-response adjustment is implemented at the census segment level (a cluster of blocks in urban areas and specific territories in rural areas) and is broadly defined to simultaneously compensate for distinct forms of census undercoverage: households with absent residents, omission proper (<em>e.g.</em>, households or dwellings never reached during the operation), and within-household omission (<em>i.e.</em>, unrecorded individuals within enumerated households).</p>
+<p>From the perspective of finite population sampling theory, these scenarios are modeled as a non-response problem where effectively observed households and individuals do not constitute a random subset of the target population universe. Within this framework, non-response adjustment factors redistribute the weights of observed households within each census segment so they represent both the enumerated population and those omitted across any of the aforementioned categories.</p>
+<p>The primary data source for the empirical diagnosis of census undercoverage is the 2023 National Census Evaluation Survey (ENEC), a Post-Enumeration Survey (PES) specifically designed to estimate fieldwork coverage and characterize undercoverage patterns. The PES enables reliable estimates for broad population domains, supporting the analysis of non-response behavior by territory, socioeconomic status, age, and sex.</p>
+<p>The PES provides reliable undercoverage estimates for broad population domains, enabling the analysis of non-response behavior by territory, socioeconomic status, age, and sex. These results establish the fundamental empirical basis to justify and design the non-response adjustments applied to the census microdata.</p>
+<p>According to the PES findings, census undercoverage in Montevideo, which accounts for approximately 40% of the country’s population, was heavily concentrated in geographical areas inhabited by the most vulnerable populations. Specifically, a clear socioeconomic gradient is observed in the undercoverage distribution: lower socioeconomic strata display the highest omission rates, whereas undercoverage systematically decreases as the socioeconomic level of the area increases.</p>
+<p>The lowest socioeconomic strata display undercoverage rates around 18%, whereas these values drop to approximately 3% in the highest strata. This pattern is consistent with the spatial distribution of poverty in Montevideo, as areas with the highest poverty incidence coincide with those where the PES estimated the highest undercoverage rates. Spatial evidence therefore reinforces the conclusion that census undercoverage had a strong socioeconomic dimension, and households in highly vulnerable contexts displayed a significantly lower response propensity.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image113.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 2: Undercoverage estimation by socioeconomic stratum for Montevideo</figcaption>
+</figure>
+</div>
+<p>At the national level, the PES demonstrates that census undercoverage also varies by age and sex. The following figure illustrates the underrepresentation of young adults, particularly in age groups with higher labor market participation. Undercoverage rates range between 14% and 15% for the 25 to 35 age group, while decreasing progressively for older age groups, reaching values near 5% to 8% for individuals aged 55 and over. This structure implies that the effectively enumerated population fails to balance the expected population pyramid of the country, overrepresenting older age groups and underrepresenting younger groups.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image77.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 3: Undercoverage estimates by age group</figcaption>
+</figure>
+</div>
+<p>The presented evidence demonstrates that the observed census undercoverage was non-random, concentrating within specific socio-demographic groups, territories, and socioeconomic areas. Hence, analyzing the effectively enumerated population without applying undercoverage or non-response adjustments would yield systematically biased estimates.</p>
+<p>Therefore, the enumerated population is not a random subset of the total population. It is overrepresented by households with lower socioeconomic vulnerability and older individuals, while poorer sectors and younger cohorts remain underrepresented. As a result, social and demographic indicators derived directly from unadjusted census data would describe a population that is older and socioeconomically better off than the actual population.</p>
+<section id="undercoverage-estimation-at-the-census-segment-level" class="level2">
+<h2 class="anchored" data-anchor-id="undercoverage-estimation-at-the-census-segment-level">3.1. Undercoverage Estimation at the Census Segment Level</h2>
+<p>While the Post Enumeration Survey (PES) provides undercoverage estimates for broad macro-demographic domains, its sampling design and effective sample size are inherently insufficient to produce precise, stable estimates at highly disaggregated territorial resolutions such as the census segment. Coverage surveys can theoretically be specified to estimate localized household response propensities, but National Statistical Offices (NSOs) must design the underlying sampling architecture exclusively for that purpose, which typically requires inflating sample sizes beyond sustainable operational budgets to capture micro-spatial variation.</p>
+<p>In the case of the INE, the PES was strategically optimized to yield reliable undercoverage and non-response parameters at the national level and for broad geographic strata. Consequently, a predictive superpopulation model is required to project response rates at a higher level of territorial disaggregation. Moving forward, this approach is formalized as the Linkage Rate Based Census Response Model (LRBM).</p>
+<p>The LRBM relies on the operational architecture of the 2023 Census, which deployed a mixed-mode data collection strategy integrating Computer Assisted Web Interviewing (CAWI) and Computer Assisted Personal Interviewing (CAPI). Within this dual framework, the latent mechanism determining the inclusion probability of a dwelling is heavily governed by its socio-territorial accessibility and the structural features of the segment. This formulation is anchored in the classical survey participation framework established by <a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.ak2m57zaiu8r">Groves &amp; Couper (1998)</a> , where the joint response probability is analytically decomposed as the product of two mutually exclusive conditional components:</p>
+<p><span class="math display">\[ P(R)=Pr(C)\times P(O | C) \]</span></p>
+<p>where <span class="math inline">\(P(C)\)</span> denotes the probability of establishing effective physical or operational contact with the household, and <span class="math inline">\(P(O | C)\)</span> represents the conditional probability of household cooperation or interview completion once contact has been successfully achieved.</p>
+<p>The foundational axiom of the LRBM is that, within a mandatory census context, the observed linkage rate of CAWI households serves as an asymptotically unbiased proxy for the latent response propensity of households monitored under the CAPI track. This statistical approximation is justified by the fact that the primary source of undercoverage in high-stakes demographic operations is not explicit household refusal, but rather the operational barriers associated with locating and contacting specific dwelling profiles.</p>
+<p>Empirical census evidence and non-response diagnostics (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.qgnjp31bfn18">Bates &amp; Mulry, 2011</a>) demonstrate that the absolute refusal rate remains negligibly small due to the mandatory legal framework and the institutional relevance of the operation. Therefore, conditional cooperation is assumed to be universally homogeneous, satisfying the boundary condition:</p>
+<p><span class="math display">\[ P(O | C) \approx 1 \]</span></p>
+<p>This constraint implies that the total response probability is asymptotically dominated by the contact mechanism, such that:</p>
+<p><span class="math display">\[ P(R) \approx P(C) \]</span></p>
+<p>Under this structural assumption, the observed linkage rate computed from the CAWI sub-universe effectively isolates and captures the dominant component of the selection process. As advanced by Bethlehem et al (2011), in statistical operations characterized by high baseline cooperation, the auxiliary vector explaining household contact (such as spatial inaccessibility, urban accessibility, and dwelling typology) is identical to the vector defining the selection bias.</p>
+<p>Therefore, the covariates determining CAWI linkage are mathematically representative of the mechanisms governing overall census undercoverage, including units surveyed exclusively via personal interviews. This modeling assumption was empirically validated by benchmarking the aggregated LRBM segment estimates against the independent parameters generated by the PES at macro-levels, exhibiting a high degree of statistical convergence. Importantly, this mathematical procedure is executed exclusively to construct the non-response adjustment factors embedding the inverse propensities, and is never utilized for the direct imputation or production of substantive census microdata.</p>
+<p>The following figures show the spatial distribution of undercoverage estimates via the LRBM and poverty rates at the census segment level in Montevideo. For geographic context, Montevideo exhibits a highly segregated and structural socioeconomic polarization, where the southeastern coastal strip concentrates the highest-income strata, while the northern and western peripheries accumulate the most vulnerable sectors. A clear geographic overlap and a robust spatial correlation between these historical patterns and census omissions are observed. The heatmaps reveal that the core areas of highest poverty coincide precisely with the areas of highest census undercoverage.</p>
+<p>This spatial congruence demonstrates that undercoverage is non-ignorable, following a structural pattern inherently linked to localized vulnerability (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.mzxtm8av3pxa">Groves, 2006</a>). Statistically, this highlights a selection bias that, if uncorrected, systematically underestimates poverty incidence across the territory. It is critical to note that poverty in these maps is defined through the income-based poverty measurement approach. The underlying small area estimates were derived via a Fay-Herriot (FH) model, which incorporates microdata from the Continuous Household Survey (ECH) combined with structural covariates sourced from the baseline census. Hence, applying the LRBM for weight construction becomes strictly necessary to perform localized calibration adjustments at the segment level. Originally developed by senior INE consultant Marcelo Perera, this mechanism was natively conceived as an independent tool complementary to the PES for estimating census omission.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image19.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 4: Census undercoverage estimates via the LRBM by census segment, Montevideo</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image84.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 5: Poverty estimates via the Fay-Herriot model by census segment, Montevideo</figcaption>
+</figure>
+</div>
+<p>In the context of the Uruguayan census cartography, a segment constitutes the baseline enumeration area, which corresponds to groups of blocks in urban zones and specific territorial extensions in dispersed rural areas. Modeling omission across approximately 4,500 of these micro-territorial units via the LRBM framework provides an ultra-granular spatial scale that captures localized socioeconomic heterogeneities.To ensure numerical stability, the modeling framework enforces a minimum case threshold per unit. In instances where the sample size within a specific segment is insufficient to yield stable estimates, the omission rate is computed by pooling contiguous neighboring segments sharing administrative boundaries and homogeneous structural characteristics, thereby stabilizing the segment-level parameters. This geographic resolution enables precise adjustments that aggregated estimates, such as those from the PES, cannot correct (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.mscmagk7yqar">Pfeffermann, 2013</a>), thereby ensuring the representativeness and precision of the final census parameters.</p>
+<p>To validate the consistency of this visual pattern, a correlation analysis was conducted between both dimensions. The results yield a coefficient of 0.67, indicating a robust, positive association between poverty levels and census undercoverage. This relationship is statistically significant (p-value &lt; 0.001), confirming that the spatial overlap is not accidental. Furthermore, the linear regression model presents a positive slope of 0.47, verifying that as localized poverty incidence increases, undercoverage rises on average.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./02-census-undercoverage.html" class="pagination-link" aria-label="2. Census undercoverage">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">2. Census undercoverage</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./04-correction-strategy.html" class="pagination-link" aria-label="4. Census Undercoverage Correction Strategy">
+        <span class="nav-page-text"><span class="chapter-title">4. Census Undercoverage Correction Strategy</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>A Weighting Framework for the 2023 Population and Housing Census · Instituto Nacional de Estadística (INE), Uruguay</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

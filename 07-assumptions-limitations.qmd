@@ -1,0 +1,49 @@
+# 7. Assumptions and Limitations of the Weighting Framework
+
+The weighting strategy adopted for the 2023 Census relies on a set of statistical assumptions engineered to mitigate, at least partially, the bias driven by differential census undercoverage. As with any model-based adjustment procedure, the validity of the resulting estimates depends on how closely these assumptions approximate reality.
+
+The objective of this framework is not to completely eliminate undercoverage error, but rather to minimize it using available auxiliary data while preserving the internal consistency of the census microdata. Valid inference therefore requires assuming specific conditions regarding response mechanisms and the covariates associated with undercoverage. These underlying assumptions are explicitly detailed below to provide transparency regarding the scope, limitations, and conditions under which the resulting data must be interpreted.
+
+## 7.1 Response Model Assumptions
+
+The non-response adjustment is based on estimating the probability or propensity of being enumerated. To achieve this, the model assumes that this probability depends exclusively on the auxiliary covariates incorporated into the specification.
+
+Specifically, the framework assumes that once available covariates are accounted for, enumeration probabilities within the same census segment and among households sharing similar attributes can be considered homogeneous. This assumption, known as conditional ignorability, implies that conditional on the selected auxiliary variables, census undercoverage is independent of the substantive or core census variables.
+
+In practice, this condition may not hold exactly, as unobserved factors can simultaneously influence both response propensities and the target variables of interest. Furthermore, residual heterogeneities not fully captured by the available data may persist within individual census segments. In such scenarios, a misspecified response model might fail to completely eliminate undercoverage bias.
+
+Nevertheless, utilizing the census segment as the adjustment domain substantially reduces spatial heterogeneity in response probabilities. Moreover, the applied framework does not rely exclusively on the response propensity model: the initial weights derived from estimated propensities undergo a subsequent calibration phase against external benchmarks, which minimizes residual misspecification errors and enhances the overall consistency of the estimates.
+
+## 7.2. Superpopulation Model Assumptions Implicit in Calibration
+
+Calibrating weights to known population totals can be interpreted as the implicit utilization of a superpopulation model, or working model, for the variables of interest. Under this framework, these target variables are assumed to correlate with the auxiliary covariates used during calibration.
+
+Specifically, the model assumes that the variable of interest can be explained, at least partially, by attributes such as age, sex, and department of residence. That is, these covariates are assumed to contain relevant information to explain a portion of the observed variability across primary census variables. Insofar as these auxiliary variables are effectively associated with the target variables, calibration reduces residual bias even under response model misspecification. In this sense, calibration acts as an additional corrective mechanism over the weights derived from the propensity adjustment.
+
+Furthermore, empirical evidence indicates that certain demographic subgroups are overrepresented or underrepresented within the effectively enumerated population. By forcing weight consistency against known distributions of age, sex, and territory, calibration helps correct for these systematic imbalances. However, if the selected auxiliary variables fail to adequately capture the discrepancies between the enumerated and omitted populations, the adjustment may be incomplete. The stronger the relationship between the auxiliary variables and the target variables, the greater the expected reduction in both estimation bias and variance.
+
+## 7.3. Auxiliary Information
+
+The weighting procedure relies heavily on the quality of the auxiliary information incorporated into both the response propensity modeling and the calibration stages.
+
+In response propensity modeling, the framework incorporates covariates linked to demographic, territorial, and operational fieldwork characteristics. These include the census segment, data collection mode (*i.e.*, CAWI or CAPI), and the web questionnaire linkage rate within each segment. Specifically, the web questionnaire linkage rate serves as a proxy for effective contact probability and localized operational constraints observed during census fieldwork. Under this approach, segments with lower linkage rates are assumed to experience higher undercoverage levels. This covariate captures spatial response heterogeneity that traditional demographic variables fail to fully reflect. Nevertheless, this proxy introduces specific limitations. Linkage rates can be confounded by factors unrelated to census undercoverage, such as geographic disparities in internet penetration, device availability, or modal preferences between CAWI and CAPI. Furthermore, the questionnaire linkage process itself can introduce matching errors or fail to perfectly mirror the actual intensity of operational constraints across all segments.
+
+In contrast, the calibration stage utilizes population totals derived from the combined census, which integrates fieldwork data with administrative records. While this framework improves the estimation of population size and structure, it introduces structural limitations. The coverage density of administrative records varies systematically according to individual levels of institutional interaction with state agencies. Therefore, although the demographic totals are considered reliable, this auxiliary data cannot be guaranteed to be entirely free of measurement error. If the reference benchmarks utilized during calibration suffer from coverage or misclassification errors, these discrepancies can propagate into the final adjustment factors, inducing estimation bias in the analytical microdata.
+
+In general terms, violations of the underlying LRBM response model assumptions, measurement errors in the auxiliary covariates, administrative record data issues, or misspecified reference population totals can undermine the precision of the weights, thereby compromising the validity of the resulting estimates.
+
+## 7.4. Concluding Remarks
+
+The weighting framework applied to the 2023 Census reduces the bias driven by differential undercoverage and yields estimates that align more closely with the actual population structure. However, as with any model-based procedure, the resulting estimates must be interpreted alongside the assumptions and limitations detailed above.
+
+Specifically, the adopted approach explicitly recognizes that census undercoverage is non-random, concentrating within specific socio-demographic subgroups and territories. Analyzing the raw census microdata directly without adjustment inevitably produces systematically biased estimates. Within this framework, the weighting system does not constitute an optional post-processing layer but serves as an essential component for deriving valid statistical inferences from the census microdata.
+
+Utilizing a doubly robust framework minimizes estimation bias across a wide array of empirical scenarios, provided that at least one of the two underlying models, the response propensity model or the superpopulation model implicit in calibration, is correctly specified. This double-robustness property delivers superior stability compared to traditional approaches reliant exclusively on single-stage imputation or univariate calibration adjustments.
+
+Furthermore, integrating auxiliary information from the combined census through weight calibration by age, sex, and department ensures that weighted aggregates converge with validated demographic reference distributions. Nevertheless, the efficacy of this alignment depends heavily on data quality and its capacity to capture structural differences between the enumerated and omitted populations.
+
+It is important to emphasize that the weighting system cannot completely eliminate all sources of error. Residual biases associated with unobserved covariates or operational factors omitted from the specifications may persist. Similarly, data errors within the administrative registries or misspecified calibration totals can propagate directly into the final estimates.
+
+From an analytical standpoint, this requires data users to treat the weighted census microdata as the primary baseline for any research or reporting, strictly avoiding unweighted records for population indicator production. Estimates must be interpreted within the boundaries of the adopted methodological design, weighing the precision gains achieved through the doubly robust strategy against the inherent limitations of the adjustment process.
+
+Finally, the strategy implemented for the 2023 Census represents a robust methodological adaptation to the growing coverage challenges faced by modern census operations globally. Applying advanced inference techniques originally designed for non-probability or voluntary samples, combined with integrating multiple auxiliary data sources, establishes a vital paradigm for the future development of official statistical systems.

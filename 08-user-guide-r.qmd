@@ -1,0 +1,123 @@
+# 8. User Guide for Microdata and Variance Estimation in R
+
+## 8.1. Foundational Concepts for Estimation Using Weighted Data
+
+Processing the 2023 Census microdata requires users to integrate two distinct dimensions: the operational structure of the data tables and the statistical design of the estimation process. For a comprehensive description of the database architecture, including variables, data dictionaries, and identifiers, see Aspectos conceptuales y metodológicos para uso de los microdatos censales (INE, 2026). This chapter supplements that guide by focusing on the logic of the weights and the computation of indicator precision.
+
+### 8.1.1. Interpretation of Weights
+
+Unlike a traditional census where each record represents exactly one individual, the 2023 Census assigns a unique weight to each household and person. Users must understand the technical nature of these values before processing the microdata.
+
+The weight indicates how many units of the total population each record in the microdata represents. Due to the non-response adjustment and the chi-squared distance calibration processes, these values exhibit two distinctive properties:
+
+  - Decimal values: Because weights result from propensity and calibration modeling, they are non-integers. Therefore, aggregations of individuals or characteristics (*e.g.*, the total number of individuals with higher education) will usually yield decimal values (*e.g.*, 1,240.7 individuals). These decimals do not represent fractions of people; they are the mathematical residue of distributing the undercoverage mass across effectively enumerated households.
+
+  - Weights less than one: A substantial proportion of records feature weights below unity (*e.g.*, 0.85). While it may seem counterintuitive that an observed unit underrepresents itself, this does not compromise the statistical properties of the estimators. This outcome occurs because certain subgroups, such as specific age groups and sex attributes, were overrepresented during fieldwork. To correct this bias and reproduce the true population structure, the calibration stage downweights these groups.
+
+A direct consequence of this double calibration methodology is the existence of specific census segments where the final weighted population is smaller than the raw count of effectively enumerated individuals. Although this phenomenon might superficially appear to be a processing artifact or a distortion of field data, it represents a mathematically consistent and necessary property of the adopted calibration system. Within a rigorous estimation framework, when a localized data collection operation achieves near universal coverage in certain areas, the inverse propensity adjustment derived from the LRBM approaches unity, leaving the raw counts virtually unmodified by the non-response mechanism.
+
+Therefore, the final expanding factors in these specific zones are governed almost exclusively by the linear calibration step, which operates under the principle of mutual consistency to align the aggregated census vectors with the official reference population counts. When a segment is predominantly inhabited by specific demographic cohorts (such as particular age groups and sex attributes) that were systematically overrepresented at the macro-territorial level during the fieldwork phase, the optimization algorithm must apply a correction factor ($g_i < 1$) to compress the localized overrepresentation. This adjustment does not imply a reduction of the physical population, but rather a statistical correction of the relative weight of those over-sampled profiles to prevent their bias from propagating into aggregate national and regional estimates.
+
+From a methodological standpoint, utilizing these calibrated weights is theoretically preferred and statistically mandatory across all analytical domains. The resulting weighted estimates, even when locally lower than the raw enumeration counts in specific micro-territorial units, possess significantly less structural bias than unadjusted data because they reflect the true latent distribution of the population. Relying on raw unweighted counts under the assumption of perfect local precision implicitly introduces a severe methodological contradiction. It retains macro-level overrepresentation biases and creates an unresolvable benchmarking inconsistency, where the sum of localized domains would fail to match the official administrative population totals.
+
+Therefore, using the full weight structure ensures that every sub-national analysis remains statistically valid and fully coherent with the macroeconomic and demographic framework of the 2023 Census. This weighting system provides the mandatory statistical foundation for most sociodemographic analyses in the country. However, for research requiring highly disaggregated geographic scales or focusing on low prevalence subpopulations, these calibrated weights alone may not suffice to deliver stable parameters due to the inherent variance of small area data. In such scenarios, users must evaluate estimate precision using the Coefficient of Variation (CV) or related standard error metrics, and if necessary, transition to higher levels of geographic or thematic aggregation to guarantee robust and reproducible conclusions.
+
+### 8.1.2. Implications for Tabulation and Rounding
+
+These unique features demand careful data management to ensure internal consistency and alignment with official INE reference totals:
+
+  - **Avoid premature rounding:** All statistical calculations must be executed using the full weight value with its complete set of decimal places. Rounding individual weights prior to aggregation would degrade adjustment precision and compromise demographic consistency.
+
+  - **Visibility management and total preservation:** Because small weights exist, conventional rounding methods could render cells with few observations invisible. For this reason, the INE introduces a specific rounding criterion, detailed in the subsequent section, ensuring that any category observed in the sample maintains a minimum representation of one in the final tables while simultaneously preserving the total population sum.
+
+## 8.2. Rounding Procedures and Population Counts
+
+As previously detailed, using weights with decimal places generates non-integer totals. For the publication of results and to ensure alignment with control benchmarks (*benchmarking*), a rounding procedure is adopted. This protocol guarantees that the sum of the rounded categories matches the rounded overall sum exactly, eliminating discrepancies in the final tables.
+
+To achieve this, the INE utilizes an algorithm based on the largest remainder method, enhanced by a statistical visibility constraint. This criterion ensures that any group observed in the microdata maintains its presence in the final results. The logic of the algorithm is structured as follows:
+
+  - Minimum representation guarantee: The first step of the algorithm mandates that if a category contains at least one observation in the microdata, regardless of whether its weighted mass is less than unity, the resulting value is set to a minimum of one. This prevents low-prevalence groups or categories from disappearing from the estimates due to a purely mathematical effect of rounding.
+
+  - Adjustment by remainders: Once the minimum threshold is secured, the algorithm computes the difference between the sum of the truncated values and the expected population total. This discrepancy is then distributed by adding one unit to the categories that displayed the largest decimal remainders prior to truncation.
+
+To apply this criterion in a reproducible manner, the following R function is provided:
+
+```r
+round_census <- function(x, digits = 0) {
+up <- 10 ^ digits
+x <- x * up
+y <- ifelse(x > 0 & x < 1, 1, floor(x))
+#Compute the discrepancy relative to the expected total (benchmarking)
+discrepancy <- round(sum(x)) - sum(y)
+# Allocate the discrepancy across the largest remainders
+if (discrepancy > 0) {
+idx <- tail(order(x - y), discrepancy)
+y[idx] <- y[idx] + 1
+}
+y / up
+}
+```
+
+This procedure guarantees that user-processed tables align with official demographic totals and preserves cells with low frequencies but actual territorial presence.
+
+The systematic application of this rounding protocol, combined with the use of a unique household-level weight, ensures the internal consistency of the 2023 Census microdata. By guaranteeing that the sum of the components always equals the total and that no observed subgroup is excluded from the estimates, household-level data remains fully consistent with individual-level information. This framework yields precise, validated results that respect official demographic benchmarking constraints, providing a robust and reliable foundation for public policy analysis and social research nationwide.
+
+## 8.3. Computation of Standard Errors in R
+
+To facilitate the use of census microdata and guarantee that users can compute estimate precisions under the framework detailed in Chapter 6, utilizing the srvyr or survey package within the R environment is highly recommended. Given the scale of the census database, which exceeds three million records, alongside its census segment stratification structure, calculating the variance via the ultimate cluster method requires a specific technical configuration to circumvent integer overflow errors. When attempting to process a complex design containing a massive volume of strata and observations, R can exceed its indexable element threshold ($2^{31}$). Therefore, to properly construct the equivalent sampling design of the 2023 Census, the following code block must be executed.
+
+First, load the required survey analysis libraries:
+
+```r
+library(srvyr)
+library(survey)
+```
+
+Next, initialize the technical configuration optimized for large-scale microdata. This activates the ultimate cluster variance estimation routine and bypasses the recursive multi-stage stratification checks that cause memory depletion errors in massive samples:
+
+```r
+options(survey.lonely.psu = "adjust",
+survey.ultimate.cluster = TRUE)
+```
+
+Define the equivalent sampling design where standard errors (SEs) are computed using the ultimate cluster method. In this specification, ID_HOGAR represents the household identifier (*i.e.*, the clustering unit), SEGMENTO denotes the census segment (*i-e.*, the stratification variable), TR is the sampling fraction applied to execute the stratum-level finite population correction (fpc) during SE computation, and w represents the final analytic weight:
+
+```r
+ps_census <- microdata |>
+as_survey_design(
+id = ID_HOGAR,
+strata = SEGMENTO,
+fpc = TR,
+weights = w,
+nest = TRUE
+)
+```
+
+The survey.ultimate.cluster = TRUE global option forces the execution of an efficient linear algorithm. This algorithm captures the variability between primary sampling units (households) to approximate the total design variance without exhausting system memory or processing capacity.
+
+The inclusion of the nest = TRUE argument is a critical requirement within this setup. Because census segments are coded using non-unique numeric IDs across different departments or larger geographic domains (*e.g.*, segment "001" might exist in multiple regions), R needs to know whether these identical labels represent separate strata. Specifying nest = TRUE explicitly instructs the package to treat these labels as nested within the higher hierarchy, ensuring that identical segment codes across different regions are recognized as distinct, independent strata rather than being erroneously aggregated into a single stratum.
+
+Once the design object (ps_census) is initialized, users can compute point estimates alongside their corresponding quality benchmarks. For instance, to calculate the total of a specific target variable along with its standard error (se), coefficient of variation (cv), and confidence interval (ci)—which defaults to a 95% confidence level—the following syntax is utilized:
+
+```r
+census_summary <- ps_census |>
+summarise(
+total_target = survey_total(variable_of_interest,
+vartype = c("se",
+"cv",
+"ci"
+)
+)
+)
+```
+
+When evaluating a categorical covariate (*e.g.*, sex), the variable must be explicitly specified as a factor within the estimation routine to generate independent totals for each category:
+
+```r
+variable categorical_summary <- ps_census |>
+group_by(as_factor(variable_of_interest)) |>
+summarize( category_counts = survey_total(vartype = c("se", "cv", "ci")) ) )
+)
+```
+
+For additional details regarding the diverse functions of srvyr, complex design operations, and reproducible data visualization workflows, consulting Zimmer, et. al., (2024) is highly recommended. This reference delivers a comprehensive guide for microdata processing using the tidyverse grammar, facilitating a seamless transition from traditional survey analysis toward highly efficient data science workflows in R.

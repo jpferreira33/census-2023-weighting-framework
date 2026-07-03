@@ -1,0 +1,48 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "A Weighting Framework for the 2023 Population and Housing Census"
+  subtitle: "A Doubly Robust Estimation Approach for Non-Response Correction and Administrative Record Integration"
+  author:
+    - name: "Juan Pablo Ferreira"
+    - name: "Juan José Goyeneche"
+  date: "2026-05-01"
+  date-format: "MMMM YYYY"
+  search: true
+  reader-mode: true
+  sidebar:
+    style: floating
+    collapse-level: 1
+  page-footer:
+    center: "A Weighting Framework for the 2023 Population and Housing Census · Instituto Nacional de Estadística (INE), Uruguay"
+  chapters:
+    - index.qmd
+    - 01-introduction.qmd
+    - 02-census-undercoverage.qmd
+    - 03-empirical-diagnosis.qmd
+    - 04-correction-strategy.qmd
+    - 05-impact.qmd
+    - 06-quality-measures.qmd
+    - 07-assumptions-limitations.qmd
+    - 08-user-guide-r.qmd
+    - 09-glossary.qmd
+    - 10-abbreviations.qmd
+    - 11-references.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - theme.scss
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    number-sections: false
+    fig-cap-location: bottom
+    html-math-method: mathjax
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    embed-resources: false

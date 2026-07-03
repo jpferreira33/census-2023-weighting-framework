@@ -1,0 +1,123 @@
+# References
+
+**Aboal, D. & Segui, F.** (2025). *Uruguay’s 2023 Combined Census: Integrating Administrative Registers and Traditional Enumeration*. Documento de Trabajo DT 03/2025, CINVE.
+
+**Alexander, C. H**. (1987). A class of methods for using person controls in household weighting. *Survey Methodology*, *13*(2), 183-198.
+
+**Baker, R., Brick, J. M., Bates, N. A., Battaglia, M., Couper, M. P., Dever, J. A., Gile, K. J., & Tourangeau, R.** (2013). Report of the AAPOR task force on non-probability sampling.
+
+**Bang, H., & Robins, J. M.** (2005). Doubly robust estimation in missing data and causal inference models. *Biometrics*, 61(4), 962–973.
+
+**Bates, N., & Mulry, M. H.** (2011). *Nonresponse in the Census*. En J. Madans et al. (Eds.), Vital and Health Statistics. National Center for Health Statistics.
+
+**Bethlehem, J.** (2002). *Weighting Nonresponse: Adjusting for Missing Data in Surveys*.
+
+**Bethlehem, J**. (2020). Sampling and estimation in the pandemic era. *Journal of Survey Statistics and Methodology*, 8(1), 1–19.
+
+**Bethlehem, J., Cobben, F., & Schouten, B.** (2011). *Handbook of Nonresponse in Household Surveys*. John Wiley & Sons.
+
+**Brackstone, R. J.** (1987). Small area data from statistical surveys. En R. Platek, J. N. K. Rao, C. E. Särndal y M. P. Singh (Eds.), *Small Area Statistics: An International Symposium* (pp. 3-31). John Wiley & Sons.
+
+**Chambers, R., & Clark, R.** (2012). *An Introduction to Model-Based Survey Sampling with Applications*. Oxford: Oxford University Press.
+
+**Chen, Y., Li, P., & Wu, C.** (2020). Doubly robust inference with nonprobability survey samples. *Journal of the American Statistical Association*, 115(532), 2011–2021.
+
+**Chen, Y., Li, P., & Wu, C.** (2022). Statistical inference with non-probability survey samples. *Survey Methodology*, 48(2), 283–311.
+
+**Cobben, F. (2009).** *Nonresponse in Sample Surveys: Methods for Analysis and Adjustment*. Heerlen: Statistics Netherlands.
+
+**Deville, J.-C., & Särndal, C.-E. (1992).** Calibration estimators in survey sampling. *Journal of the American Statistical Association*, 87(418), 376–382.
+
+**Deville, J.-C., Särndal, C.-E.** (1993). Generalized raking procedures in survey sampling. *Journal of the American Statistical Association*, 88(423), 1013–1020.
+
+**Elliott, M. R., & Valliant, R.** (2017). *Inference for Nonprobability Samples*. Statistical Science.
+
+**Fellegi, I. P., & Holt, D.** (1976). *"A systematic approach to automatic edit and imputation"*. *Journal of the American Statistical Association*.
+
+**Groves, R. M., & Couper, M. P.** (1998). *Nonresponse in Household Interview Surveys*. John Wiley & Sons.
+
+**Groves, R. M., Dillman, D. A., Eltinge, J. L., & Little, R. J.** (2002). *Survey Nonresponse*. Wiley.
+
+**Groves, R. M.** (2006). *Nonresponse rates and nonresponse bias in household surveys*. Public Opinion Quarterly, 70(5), 646–675.
+
+**Hand, D. J.** (2006). *Classifier Technology and the Illusion of Progress*. Statistical Science.
+
+**Hansen, M. H., Hurwitz, W. N., & Madow, W. G.** (1953). *Sample Survey Methods and Theory* (Vol. 1). John Wiley & Sons. (Es la fuente original que define el "Ultimate Cluster Method").
+
+**Hajek, J.** (1971): *Comment on "An essay on the logical foundations of survey sampling"*.
+
+**Haziza, D., & Beaumont, J. F.** (2017). *Construction of weights in surveys: A review*. Statistical Science
+
+**Instituto Nacional de Estadística.** (2024e). *Metodología del Censo combinado 2023*.
+
+**Instituto Nacional de Estadística**. (2026e). Aspectos conceptuales y metodológicos para uso de los microdatos censales.
+
+**Kang, J. D. Y., & Schafer, J. L.** (2007). Demystifying double robustness: A comparison of alternative strategies for estimating a population mean from incomplete data. *Statistical Science*, *22*(4), 523-539. doi.org
+
+**Kim, J. K., & Haziza, D**. (2014). *"Doubly robust inference with missing data in survey sampling"*. *Statistica Sinica*.
+
+**Kim, J. K., & Shao, J.** (2013). *Statistical Methods for Handling Incomplete Data*. CRC Press.
+
+**Kish, L.** (1965). *Survey Sampling*. New York: John Wiley & Sons.
+
+**Kuhn, M., & Johnson, K.** (2013). *Applied Predictive Modeling*. Springer.
+
+**Lemaitre, G., & Dufour, J.** (1987). An integrated method for weighting persons and families. *Survey Methodology*, *13*(2), 199-207.
+
+**Little, R. J. A.** (1993). Post-stratification: A modeler’s perspective. *Journal of the American Statistical Association*, 88(423), 1001–1012.
+
+**Little, R. J., & Rubin, D. B.** (2019). *Statistical Analysis with Missing Data* (3ra Ed.). Wiley.
+
+**Little, R. J., & Vartivarian, S.** (2005). *Does weighting for nonresponse increase variance? Methods for weighting and covariate selection*.
+
+**Lundström, S., & Särndal, C.-E.** (1999). Calibration as a standard method for treatment of nonresponse. *Journal of Official Statistics*, 15(2), 305–327.
+
+**Meng, X. L.** (2018). *Statistical Paradises and Paradoxes in Big Data (I): Law of Large Populations, Big Data Paradox, and Self-Correction Threshold*. The Annals of Applied Statistics.
+
+**Office for National Statistics.** (2021). *Maximising the quality of the 2021 Census: The Census Coverage Survey*. UK Government.
+
+**Pfeffermann, D.** (2013). *New important developments in small area estimation*. Statistical Science, 28(1), 40–68.
+
+**Rao, J. N. K., & Molina, I.** (2015). *Small area estimation* (2nd ed.). John Wiley & Sons.
+
+**Reiter, J. P.** (2007). *Small area estimation and correcting for nonresponse in the Census*. Journal of the American Statistical Association.
+
+**Robins, J. M., Rotnitzky, A., & Zhao, L. P.** (1994). Estimation of regression coefficients when some regressors are not always observed. *Journal of the American Statistical Association*, 89, 846–866.
+
+**Rubin, D. B.** (1976). Inference and missing data. *Biometrika*, 63(3), 581–592.
+
+**Särndal, C.-E., & Lundström, S.** (2005). *Estimation in Surveys with Nonresponse*. Chichester: Wiley.
+
+**Särndal, C.-E., Swensson, B., & Wretman, J.** (1992). *Model Assisted Survey Sampling*. New York: Springer.
+
+**Seaman, S. R., & White, I. R.** (2013). *Review of inverse probability weighting for dealing with missing data*. Statistical Methods in Medical Research.
+
+**Si, Y.** (2020). On the use of auxiliary variables in multilevel regression and poststratification. *Journal of Survey Statistics and Methodology*, 10(2), 271–294.
+
+**Stats NZ.** (2019). *2018 Census coverage estimation and methodology*. Statistics New Zealand.
+
+**United Nations.** (2010). *Post Enumeration Surveys: Operational Guide*.
+
+**United Nations.** (2017). Principles and recommendations for population and housing censuses (Revision 3). United Nations.
+
+**Valliant, R., Dorfman, A. H., & Royall, R. M.** (2000). *Finite Population Sampling and Estimation: A Prediction Approach*. New York: John Wiley & Sons.
+
+**Valliant, R.** (2020). Comparing alternatives for estimation from nonprobability samples. *Journal of Survey Statistics and Methodology*, 8(2), 231–263.
+
+**Valliant, R., & Dever, J. A.** (2011). Estimating propensity adjustments for volunteer web surveys. *Sociological Methods & Research*, 40(1), 105–137.
+
+**Valliant, R., Dever, J. A., & Kreuter, F.** (2018). *Practical Tools for Designing and Weighting Survey Samples* (2nd ed.). New York: Springer.
+
+**Valliant, R., Dever, J. A., Kreuter, F., & Olson, K.** (2018). General calibration and weighting methods for volunteer web samples. In P. P. Biemer, E. de Leeuw, S. Eckman, B. Edwards, F. Kreuter, L. Lyberg, C. Tucker, & B. West (Eds.), *Total Survey Error in Practice* (pp. 375–398). Hoboken: Wiley.
+
+**Wallgren, A., & Wallgren, B.** (2014). *Register-based Statistics: Administrative Data for Statistical Purposes*. Wiley.
+
+**Wang, W., Rothschild, D., Goel, S., & Gelman, A**. (2015). Forecasting elections with non-representative polls. *International Journal of Forecasting*, 31(3), 980–991.
+
+**Wolter, K. M.** (2007). *Introduction to Variance Estimation*. Springer Science & Business Media.
+
+**Wu, C.** (2022). Statistical inference with non-probability survey samples. *Survey Methodology*, 48(2), 283–311.
+
+**Zimmer, S. A., Powell, R. J., & Velásquez, I. C.** (2024). Exploring Complex Survey Data Analysis Using R: A Tidy Introduction with {srvyr} and {survey}. Chapman & Hall: CRC Press.
+
+**Zhang, L. C.** (2012). *Topics of analytical error in mixed-source statistics*.

@@ -1,0 +1,34 @@
+# Preface {.unnumbered}
+
+**A Weighting Framework for the 2023 Population and Housing Census**
+
+*A Doubly Robust Estimation Approach for Non-Response Correction and Administrative Record Integration*
+
+::: {.cover-meta}
+**Juan Pablo Ferreira** — Director, Methodology, Research, and Projects Division<br>
+**Juan José Goyeneche** — Senior Methodological Consultant<br><br>
+Published: May 2026 · Montevideo, Uruguay · Official Report<br>
+Instituto Nacional de Estadística (INE)
+:::
+
+## About this document
+
+This document details the weighting methodology applied to the 2023 Population and Housing Census, including its conceptual framework, underlying assumptions, data sources, and primary limitations. It provides microdata users with a transparent framework for the accurate interpretation of estimates derived from this database.
+
+The 2023 Census recorded a 10.3% undercoverage rate according to the Post-Enumeration Survey (PES), concentrated in socioeconomically vulnerable segments. Because this non-response is non-random, the enumerated population is treated as a **non-probability sample**, and a doubly robust (DR) weighting strategy is used to restore representativeness and minimize bias in core census variables.
+
+::: {.cover-note}
+**Methodological Note.** To enhance readability, the terms *estimator* and *estimate* are used interchangeably throughout this text. While a formal distinction exists between an estimator (a random variable) and an estimate (the realization of an estimator), this terminology is simplified to avoid convoluted phrasing.
+:::
+
+## Suggested citation
+
+**APA 7th Edition:** Ferreira, J. P., & Goyeneche, J. J. (2026). *A Weighting Framework for the 2023 Population and Housing Census: A Doubly Robust Estimation Approach for Non-Response Correction and Administrative Record Integration*. Instituto Nacional de Estadística (INE). Uruguay.
+
+## Acknowledgments
+
+The authors express their gratitude to Yennyfer Feo (Administrative Records Unit) and Yohana Altez (Methodology, Research, and Projects Division) for their valuable contributions and feedback during the drafting and review of this document.
+
+## Contact
+
+For further information regarding this report or other statistical products from the National Institute of Statistics, please contact the **Dissemination and Communications Department** — Executive Tower Annex, 4th Floor, Liniers 1280 (CP 11100), Montevideo, Uruguay. Tel: (+598) 2902 7303 (Ext. 7723, 7725). E-mail: [difusion@ine.gub.uy](mailto:difusion@ine.gub.uy) · Web: [https://www.ine.gub.uy](https://www.ine.gub.uy)

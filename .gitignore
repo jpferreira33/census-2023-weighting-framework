@@ -1,0 +1,10 @@
+# Quarto
+/.quarto/
+*_files/
+*_cache/
+/_site/
+/site_libs/
+
+# OS
+.DS_Store
+Thumbs.db

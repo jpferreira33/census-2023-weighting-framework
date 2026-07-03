@@ -1,0 +1,336 @@
+# 4. Census Undercoverage Correction Strategy
+
+## 4.1. Weighting Objective
+
+The empirical evidence demonstrates that observed census undercoverage was non-ignorable, concentrating within specific socio-demographic groups and geographic regions. Specifically, omission rates were higher in areas with greater socioeconomic vulnerability, within certain age groups, and in zones with operational constraints during fieldwork. Thus, the effectively enumerated population is not a representative subset of the Uruguayan population. This introduces estimation bias when analyzing observed data directly (*i.e.*, enumerated households and individuals), particularly for core census covariates such as education, housing conditions, household composition, and other socioeconomic characteristics ([Bethlehem, J., 2002](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.p4zt8eul95od)).
+
+Under the legal and institutional framework of a national census, the theoretical inclusion probability for any given unit in the target population is exactly equal to one due to its universal and mandatory nature. However, the presence of non-ignorable, differential undercoverage disrupts this baseline assumption in practice, transforming the data generation process into an unknown mechanism where the true propensity to be effectively enumerated is bounded strictly between zero and one, becoming completely latent. Once the actual response probabilities vary across sub-populations, the effectively enumerated cohort adopts the analytical properties of a non-probability sample. This methodological shift formally justifies the adoption of a doubly robust estimation framework, which simultaneously models the latent response propensities and the structural relationships of a superpopulation to mitigate selection bias in core census parameters.
+
+To correct these imbalances, the INE developed a weighting strategy for effectively enumerated households and individuals. The objective is to minimize undercoverage bias for core census variables and produce estimates as close as possible to those from a theoretical full-coverage census. This adjustment establishes a weighting system (*i.e.*, design weights or expansion factors) for enumerated households so they represent both observed households and those unrecorded due to absent residents or omission proper ([United Nations, 2010](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.l0k0aa76dqu2)).
+
+Weighting is applied exclusively to effectively enumerated households and their members. Individuals from administrative records are not appended to the microdata, nor are unobserved households imputed. Instead, the adjustment creates a system of weights for enumerated households so they represent observed units, units missed due to absent residents or omission proper, and within-household omission (*i.e.*, unrecorded members within contacted households).
+
+Statistically, this issue is addressed by treating the census as a non-probability sample where the response propensity of a household or individual is unknown and conditional on multiple observable and unobservable factors ([Elliott & Valliant, 2017](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.bhb86e6ihdm5); [Chen, Li & Wu, 2020](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.2n88agcjif4z)). Within this framework, the enumerated population is interpreted as a non-probability sample, and undercoverage correction is achieved by modeling both the selection mechanism and the census target variables.
+
+The strategy adopted by the INE integrates two components. First, the census response probability (*i.e.*, response propensity) is modeled using available auxiliary data on undercoverage at the census segment level. Second, a superpopulation model is assumed for the census variables of interest, incorporating external information to reduce bias ([Chambers & Clark, 2012](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.dm07k4f0jrqm)). Specifically, population totals derived from the combined census (*i.e.*, integrating fieldwork data with administrative records) serve as auxiliary information to calibrate the weights, reproducing the population distribution across basic demographics such as sex, age groups, and geographic groupings ([Deville & Särndal, 1992)](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.lywqapj1vj3y).
+
+Combining a response propensity model with a superpopulation model enables the use of a doubly robust estimator, which reduces estimation bias even if one of the two models is misspecified ([Kang & Schafer, 2007](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.cmdeop4kcwgu); [Kim & Haziza, 2014](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.gg09lpadzva6)). This approach is highly suited for the 2023 Census context, given its differential undercoverage and an unknown selection mechanism for households and individuals.
+
+The final objective of the weighting system is to produce estimates consistent with the total population estimated by the combined census while preserving the internal consistency of the census microdata. This mitigates differential undercoverage bias and yields unbiased estimates for core census covariates, a task that remains impossible using the combined census alone unless naive response mechanisms are assumed.
+
+## 4.2. Unit of Analysis and Weighting Unit
+
+The weighting strategy adopted for the 2023 Census is based on the distinction between the observed unit, the inference unit, and the weighting unit. Census data is collected at the household and individual levels, while the estimation objective is to accurately represent the total resident population, including both effectively enumerated units and those missed due to undercoverage. Under this approach, the primary weighting unit is the enumerated household, and a weighting system is developed for each effectively enumerated household. This criterion aligns with the census fieldwork structure, where data collection is organized around dwellings and households, and undercoverage primarily manifests as total household non-response or within-household omission.
+
+Hence, all members of the same household are assigned an identical weight corresponding to their household. This decision ensures the internal consistency of the census data, preventing individuals within the same household from having different weights, which could cause discrepancies between household-level and individual-level estimates ([Alexander, 1987](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.vh8ne3qv1d86)). Although weights are defined at the household level, the final calibration stage incorporates individual-level auxiliary information, specifically population counts by sex, age, and geographic domain derived from the combined census.
+
+This implies that the weights are adjusted so that the sum of weighted individuals reproduces the known population totals for these variables, even though the weight is shared by all household members ([Lemaitre & Dufour, 1987](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.zh8ha7dlu4lp)). This strategy is standard practice in household and integrated person surveys; *e.g.*, the Continuous Household Survey (ECH) requires equal weights for all household members to guarantee consistency across estimates.
+
+This procedure addresses two objectives simultaneously. First, it preserves the internal consistency of the census data by maintaining the observed household structure. Second, it ensures that aggregate estimates reproduce the demographic distribution of the total population, correcting for differential census undercoverage bias.
+
+The construction of weights follows a two-stage hierarchical process. In the first stage, a non-response adjustment is applied within defined geographic domains by modeling the probability that a household was effectively enumerated. In the second stage, the resulting weights undergo a calibration process to match known population counts ([Deville & Särndal, 1992](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.lywqapj1vj3y)), using the demographic structure obtained from the combined census as external benchmarking constraints. Integrating both stages yields weights consistent with the doubly robust estimation framework described above ([Chen et al., 2020](https://www.sefac.org/epidemiologia/chen-et-al-2020-epidemiological-and-clinical-characteristics-99-cases-2019-novel)).
+
+## 4.3. Non-Probability Sample
+
+Due to heterogeneous undercoverage, the set of effectively enumerated households and individuals in the 2023 Census cannot be considered a representative sample of the target population. Because the propensity to be enumerated varies across units and depends on multiple factors, the observed census can be treated as a non-probability sample of the total population. Under this framework, the mechanism determining household inclusion does not follow a known sampling design, but rather a complex response process driven by operational, territorial, and socioeconomic factors ([Meng, 2018](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.nczzlsels5km); [Elliott & Valliant, 2017](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.bhb86e6ihdm5))..
+
+The probability that a household was effectively enumerated depends on inherent household covariates (*e.g.*, geographic location and socioeconomic conditions) and external operational constraints. These operational factors include territorial accessibility, data collection mode, the scheduled number of follow-up visits based on geographic location, and the likelihood of effective enumerator contact ([Groves & Couper, 1998](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.ak2m57zaiu8r)).
+
+This process can be modeled via a census response probability, which represents the likelihood that a population unit was effectively observed. Since this probability is unknown, it must be estimated by assuming a specific response mechanism and leveraging available auxiliary data. The adopted framework combines response propensity modeling with external data on population structure.
+
+Specifically, a superpopulation model is assumed for the core census variables, where their finite population distribution is approximated using auxiliary covariates available for all units (*i.e.*, age, sex, and geographic location). For the 2023 Census, this auxiliary information is derived from the population totals of the combined census, which integrates fieldwork with administrative records to accurately estimate basic demographic distributions. These totals serve as external benchmarking constraints during weight calibration, ensuring that aggregate estimates reproduce the known population structure even when the analytical microdata relies strictly on effectively enumerated households.
+
+Combining a response propensity model with a superpopulation model for the variables of interest enables the use of a doubly robust estimator. This estimator reduces estimation bias even if one of the two underlying models is misspecified ([Chen et al., 2020](https://www.scirp.org/reference/referencespapers?referenceid=3599963); [Kim & Haziza, 2014](https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&tab=t.0#bookmark=id.gg09lpadzva6)). This approach is highly suited for the current census context, which is characterized by non-negligible undercoverage and an unknown selection mechanism.
+
+The subsequent sections detail this procedure, including response probability estimation, non-response adjustment, and the calibration of weights to known demographic counts.
+
+## 4.4. Doubly Robust Approach for Weight Construction
+
+Under differential census undercoverage and an unknown selection mechanism, weight construction requires explicitly modeling the census inclusion process while leveraging auxiliary information on the population structure. To achieve this, a doubly robust estimation framework is adopted (Chen et al., 2020), which is widely used for inference from non-probability samples (Kim & Haziza, 2014) and for handling non-response in design-based probability surveys. For a detailed review of these methodological approaches, see Wu, C., (2022).
+
+Let $U$ be the target population of size $N$, and let $s_{B}$ be the set of effectively enumerated units in the census. Due to census undercoverage, $s_{B}$ can be interpreted as a non-probability sample of the total population.
+
+Let $y_{i}$ be the variable of interest for each unit $i$, and let the population total:
+
+$$ Y = \sum_{i \in U} y_i $$
+
+be the parameter of interest.
+
+The census response indicator variable for unit $i$ is defined as $R_i = 1$ if the unit was enumerated, and $R_i = 0$ otherwise. The non-response mechanism is assumed to satisfy the Missing at Random (MAR) condition (Rubin, 1976); *i.e.*, the response probability depends exclusively on observed auxiliary variables and not on the unobserved variable of interest. The MAR assumption is standard in the literature for treating non-response in both probability and non-probability surveys (Little, R. J. & Rubin, D. B, 2019, Valliant, R., et al, 2018).
+
+Formalizing this condition:
+
+$$ P(R_i = 1 \mid y_i, \mathbf{x}_i) = P(R_i = 1 \mid \mathbf{x}_i) $$
+
+where $y_i$ represents the variable of interest and $\mathbf{x}$ is a vector of auxiliary covariates available for all units or defined groups, such as age, sex, and geographic regions. Under this assumption, the response probability for unit $i$ is defined as:
+
+$$ \phi_i = P(R_i = 1 \mid \mathbf{x}_i) $$
+
+which can be modeled using auxiliary data from administrative records, the census itself, or other sources available for the entire population. This approach corrects for non-response bias through weighting, calibration, or response propensity modeling techniques.
+
+### 4.4.1 Inverse Probability Weighting (IPW)
+
+If the response probabilities $\phi_i$ were known, a population total estimator could be obtained via Inverse Probability Weighting (IPW). This approach weights each responding unit by the inverse of its response probability (Seaman & White, 2013), and can be interpreted as an extension of the Horvitz–Thompson (HT) estimator, where inclusion probabilities are adjusted to incorporate the non-response mechanism (Särndal et al. 1992, Kim & Shao, 2013):
+
+$$ \hat{Y}_{IPW}= \sum_{i \in s_B} \frac{y_i}{\phi_i} $$
+
+In practice, $\phi_i$ is unknown and is replaced by an estimate $\hat \phi_i$ obtained from an assumed response model.
+
+$$ \hat{\phi}_i = \hat{P}(R_i = 1 \mid \mathbf{x}_i) $$
+
+The resulting estimator is:
+
+$$ \hat{Y}_{IPW}= \sum_{i \in s_B} \frac{y_i}{\hat{\phi}_i} = \sum_{i \in s_B} w_i^{nr}\times y_i $$
+
+This estimator reduces bias when the response model is correctly specified (Bethlehem, J., 2020), but it can become biased or unstable if the model fails to adequately describe the underlying response mechanism.
+
+### 4.4.2 Superpopulation Model
+
+Alternatively, a superpopulation model can be assumed for the variable of interest. Under this approach, the finite population is considered a realization of a hypothetical infinite population, where the values $y_i$ are treated as random variables linked to auxiliary covariates (Särndal, et al, 1992)). This relation is defined as:
+
+$$ E(y_i \mid \mathbf{x}_i) = m(\mathbf{x}_i) $$
+
+where $m$ is a method or model relating the variable of interest to the auxiliary covariates. This function is commonly referred to as the "working model" in the missing data and inference literature, emphasizing that final estimator validity depends on its correct specification (Haziza & Beaumont, 2017).
+
+Under this framework, the population total can be estimated using a model-based (MB) estimator, given by:
+
+$$ \hat{Y}_{MB}=\sum_{i \in s_B} y_i +\sum_{i \in U-s_B} \hat{m}(\mathbf{x}_i) $$
+
+The model $m$, which links the variable of interest to the auxiliary covariates, is estimated using sample $s_{B}$, *i.e.*, the set of effectively enumerated households and individuals.
+
+Unlike model-assisted estimators, the unbiasedness of the MB estimator depends on whether the model estimated from sample $s_{B}$ remains valid for the entire population, particularly for the unobserved units (*i.e.*, the missing population) (Valliant et al., 2000). In other words, the relationship specified by the model must also hold outside the observed sample (Chambers & Clark, 2012). Therefore, this estimator is consistent when the superpopulation model is correctly specified, but it can become biased if the model fails to adequately represent the relationship between $y_{i}$ and $\mathbf{x}_{i}$.
+
+### 4.4.3 Doubly Robust Estimator
+
+The doubly robust (DR) estimator combines the IPW and MB approaches into a single framework (Chen et al., 2020):
+
+$$ \hat{Y}_{DR}=\sum_{i \in s_B} \frac{y_i - \hat{m}(\mathbf{x}_i)}{\hat{\phi}_i} +\sum_{i \in U}\hat{m}(\mathbf{x}_i) $$
+
+This estimator exhibits the double robustness property, meaning it remains consistent if at least one of the following conditions is met (Kang & Schafer, 2007): the response model $\phi _{i}$ is correctly specified, or the superpopulation model $m(\mathbf{x}_i)$ is correctly specified. This property is critical in the census context, where the underlying undercoverage mechanism is not fully known.
+
+To formally demonstrate double robustness, the structure of the estimator's bias must be analyzed. Let $y_{i}$ be the observed value and $\hat{m}(\mathbf{x}_i)$ be the superpopulation model prediction. The bias of $\hat {Y}_{DR}$ can be approximated as:
+
+$$ \text{B}(\hat{Y}_{DR}) \approx \sum_{i \in U} \left( 1 - \frac{R_i}{\phi_i} \right) (y_i - m(\mathbf{x}_i)) $$
+
+In terms of expected value, this expression demonstrates that the systematic error is the product of the specification errors from both models
+
+$E[\text{B}(\hat{Y}_{DR})] \approx \sum_{i \in U} E \left[ \frac{\phi_i }{\hat \phi_i}-1 \right] E[y_i - m(\mathbf{x}_i)]$,
+
+where $\phi _{i}$ represents the true, unknown response probability and $\hat \phi_i$ is the propensity estimated by the model. Hence, the bias approaches zero if either the propensity model is correctly specified (*i.e.*, $\hat{\phi}_i = \phi_i$) or the superpopulation model accurately describes the target parameters (*i.e.*, $m(\mathbf{x}_i) = E[y_i]$). This condition guarantees a drastic reduction in bias risk compared to single-model estimators.
+
+If the chosen working model $\hat{m}(\mathbf{x}_i)$ is a linear regression, then:
+
+$$ m(\mathbf{x}_i) = \mathbf{x}_i^{\top}\boldsymbol{\beta}, $$
+
+Under this specification, the DR estimator of the population total can be expressed as a weighted sum (Kim & Haziza, 2014):
+
+$$ \hat{Y}_{DR}=\sum_{i \in s_B} w_i y_i $$
+
+where
+
+$$ w_i=w_i^{nr}\times g_i $$
+
+where the $g_i$ factor is given by:
+
+$$ g_i= 1 + (\mathbf{X} - \hat{ \mathbf{X}}_{IPW})^{T} (\sum\limits_{i\in s_B}w_i\times \mathbf{x}_i\mathbf{x}_i^T)^{-1} \mathbf{x}_i $$
+
+with:
+
+$$ \mathbf{X}=\sum\limits_{i\in U}\mathbf{x}_i $$
+$$ \hat{\mathbf{X}}_{IPW}=\sum\limits_{i\in s_B}w_i^{nr}\mathbf{x}_i $$
+
+In this case, the resulting weights satisfy balancing equations (*i.e.*, calibration or benchmarking equations) that exactly reproduce the totals of the auxiliary variables used as model predictors (Kim & Haziza, 2014), *i.e.*:
+
+$$ \sum\limits_{i\in s_B} w_i\mathbf{x}_i^T=\sum\limits_{i\in U} \mathbf{x}_i^T $$
+
+Thus, under a linear working model, the DR estimator can be interpreted as a calibrated estimator, where weights are adjusted so that the sample $s_{B}$ reproduces known population auxiliary totals (Deville & Särndal, 1992). However, the theoretical foundations differ. In the calibration framework, weights are derived by directly imposing optimization constraints on known auxiliary totals. In the doubly robust framework, the weights arise as a mathematical consequence of combining a model for the variable of interest with a model for the response mechanism. Despite this conceptual divergence, both approaches yield identical estimators when the underlying model for the target variables is linear.
+
+## 4.5. Variables Used in the DR Estimator Construction
+
+Implementing the DR estimator requires auxiliary variables to model both census response propensities and the distribution of target variables within the total population (*i.e.*, the predictors for the superpopulation model). For the census, auxiliary variable selection was based on theoretical, empirical, and operational criteria to minimize differential undercoverage bias and improve estimate quality for core census covariates (Little & Vartivarian, 2005).
+
+In general, the selected auxiliary variables fulfill at least one of the following functions:
+
+  - Explain the probability or propensity of a household being effectively enumerated.
+
+  - Correlate with the census variables of interest.
+
+  - Remain available for the entire population through the combined census or other auxiliary data sources (Haziza & Beaumont, 2017).
+
+Simultaneously incorporating auxiliary variables related to both the response mechanism and the target census variables is essential to guarantee the properties of the doubly robust estimator.
+
+The primary auxiliary variables used to build the prediction model (*i.e.*, for calibration) correspond to the population distribution by basic demographic characteristics derived from the combined census, which integrates fieldwork observations with administrative records. Specifically, population totals were utilized by sex, single years of age, and department of residence.
+
+These totals are considered high quality because they result from integrating the census with administrative registries containing population "signs of life." Calibrating weights to these benchmarks ensures that the estimated population accurately reproduces the known demographic structure, even when the analytical microdata relies strictly on effectively enumerated households.
+
+Although incorporating finer residential covariates (*e.g.*, locality or neighborhood) was technically feasible, they were excluded due to an "urbanicity bias" detected during the weighting process within the record linkage algorithm. Specifically, individuals appended from administrative records had a higher probability of being misallocated to larger urban centers, regardless of their actual place of residence. This behavior created inconsistencies in population counts at the locality level, particularly across scattered rural areas.
+
+In these scattered rural zones, undercoverage estimates derived from the PES, alongside survey sampling theory and INE operational evidence, indicate undercoverage levels approximately double those of urban areas (*i.e.*, around 20%).
+
+However, ad hoc estimates based strictly on the combined census yielded undercoverage levels below 4%. This result is operationally implausible given territorial access constraints and the fact that rural fieldwork generally relied on a single census visit.
+
+The following figure presents undercoverage estimates by department using alternative approximation methods:
+
+![Figure 5: Percentage of census undercoverage by department by data source (LRBM and AR) and comparison with the PES confidence interval.](images/figures/image58.png){fig-align="center" width="88%"}
+
+Additionally, an alternative effect of the same algorithm was detected in Montevideo: individuals with weaker administrative record linkages (*i.e.*, those facing greater vulnerability or lower formal system integration) displayed a lower probability of inclusion in the combined census. Therefore, ad hoc undercoverage estimates derived from the combined census appeared artificially lower precisely in areas where the PES estimated the highest undercoverage rates due to complex territorial access and heavier CAPI usage. This pattern reinforces the evidence that raw combined census counts were inadequate for calibration at fine geographic scales. For this reason, calibration was restricted to geographic levels where available aggregates exhibited sufficient consistency and quality. This issue also prompted the INE to later review population counts by locality and execute a new population size estimation at that level, as described below.
+
+Integrating these covariates is critical because the PES estimates confirm that undercoverage possesses a differential structure by age, sex, and territory. Beyond demographic variables, constructing the DR estimator required incorporating auxiliary covariates linked to the territory and the fieldwork operation to model the census response mechanism. These covariates include: census segment (*i.e.*, a cluster of census blocks), data collection mode (*i.e.*, CAWI or CAPI), and the web questionnaire linkage rate within the segment.
+
+Including the census segment as the fundamental modeling unit for the response mechanism captures fine-grained spatial heterogeneity in undercoverage rates that remains unobservable using broad geographic domains (*e.g.*, departments). The web questionnaire linkage rate serves as a proxy for effective contact probability within the segment, assuming that segments with lower linkage rates also face higher omission probabilities during in-person interviews. Utilizing such a highly disaggregated scale is justified by PES empirical evidence, which demonstrates that census undercoverage concentrates heavily in areas with high socioeconomic vulnerability. Therefore, using the census segment to model non-response improves response propensity estimation and reduces bias when estimating core census variables strongly correlated with socioeconomic status, such as education, housing conditions, and household characteristics.
+
+The selected auxiliary variables are jointly utilized in both stages of the estimation procedure: first, in modeling census participation propensity through models estimating the probability of being enumerated, and second, in weight calibration by imposing benchmarking constraints to ensure consistency with known population totals.
+
+When the variables utilized in both components explain the response mechanism and correlate with the target variables, the resulting estimator exhibits doubly robust properties, reducing bias even if one of the underlying models is misspecified. For the 2023 Census, combining demographic covariates from the combined census with spatial variables from the fieldwork operation yielded a set of weights consistent with the adopted conceptual framework and suited for producing low-bias estimates for core census variables.
+
+## 4.6. Response Probability Modeling
+
+As previously described, the adopted weight construction framework requires estimating the probability that a household was effectively observed in the census. This propensity, denoted by $\phi_i$, represents the inclusion probability in the census microdata and serves as a fundamental component for undercoverage adjustment. Because the census does not follow a randomized sampling design, inclusion probabilities are unknown and must be estimated using available auxiliary data. To achieve this, a response model is specified to approximate inclusion probabilities under the Missing at Random (MAR) assumption; *i.e.*, a household's response propensity depends on known covariates and not on the census target variables. Under this assumption, unbiased parameter estimates can be derived from the census data.
+
+Response probability modeling is executed at the household level, as census undercoverage primarily manifests as total household non-response or fieldwork contact constraints. Therefore, all members of the same household are assumed to share the identical inclusion probability and receive the same non-response adjustment factor. The response model incorporates auxiliary variables related to population demographic characteristics as well as territorial and operational fieldwork conditions. The covariates considered include: census segment, data collection mode (*i.e.*, CAWI or CAPI), and the web questionnaire linkage rate within the segment.
+
+The LRBM utilizes the web questionnaire linkage rate as a proxy for effective contact probability within the segment, assuming that segments with lower linkage rates face greater operational difficulties and higher undercoverage levels. This reinforces the premise that effectively enumerated households do not behave as an equal-probability sample. The following figure displays the spatial distribution of undercoverage estimates derived from the LRBM at the census segment level:
+
+![Figure 6: Distribution of undercoverage estimates by census segment](images/figures/image42.png){fig-align="center" width="88%"}
+
+Furthermore, the following figure shows that the distribution of undercoverage estimates by segment varies markedly across departments.
+
+![Figure 7: Distribution of undercoverage estimates by census segment and department](images/figures/image56.png){fig-align="center" width="88%"}
+
+### 4.6.1 Propensity Model Specification
+
+Non-response adjustment classes, defined by census segments, are utilized to estimate household response propensities. This choice is based on the assumption that if households and individuals can be grouped into clusters with similar response probabilities, non-response bias is substantially reduced (Little, 1986)). Furthermore, the covariates used to construct these non-response classes should ideally correlate with the primary census target variables, as this enhances the adjustment's capacity to correct for estimation biases (Little & Vartivarian, 2005).
+
+Census segments represent an ideal unit because they cluster households with relatively homogeneous geographic, socioeconomic, and accessibility characteristics. This homogeneity allows the model to approximate both similar response behaviors and comparable household profiles regarding the variables of interest (Bethlehem et al., 2011). Therefore, households within each census segment are assumed to exhibit homogeneous response propensities. The objective of these adjustment classes is to group units with similar response propensities and, to the extent possible, similar expected values across the target variables (Haziza & Beaumont, 2017). Although target variables are unobserved for non-enumerated units (*i.e.*, non-respondents), utilizing census segments leverages available auxiliary information to approximate both dimensions.
+
+Let $c=1,...,C$ represent the non-response classes defined by census segments. The response propensity of household $i$ belonging to census segment $c$ is modeled as $\phi_i=\phi_c \ \  \forall i \in c$. This specification implements the hypothesis that households within the same census segment exhibit similar response patterns, assuming all households within class *c* share an identical response propensity (Valliant et al., 2018).
+
+Using census segments as non-response adjustment classes optimizes the bias-variance tradeoff. The variance of the IPW estimator depends on the dispersion of propensities within the population. The variance of the weights, achieved by maximizing intra-class homogeneity, is given by:
+
+$V({w}^{nr}) = \frac{1}{N} \sum_{c=1}^{C} N_c \left( \frac{1}{\hat{\phi}_c} - 1 \right)$,
+
+where $N_{c}$ is the size of class (segment) $c$ and $\hat{\phi }_{c}$ is the estimated propensity.
+
+This formulation technically justifies using the census segment as the non-response class: maximizing intra-class homogeneity minimizes the internal variability of the weights.
+
+Furthermore, this expression supports the necessity of establishing maximum thresholds for the adjustment factors to prevent extremely low propensity values from inflating the global variance and compromising estimate stability.
+
+### 4.6.2 Construction of Undercoverage-Adjusted Weights
+
+The estimated probabilities are utilized to construct undercoverage-adjusted weights under the IPW estimator framework. The non-response adjusted weight for household $i$ is defined as:
+
+$$ w_i^{nr} = \frac{1}{\hat{\phi}_i} $$
+
+where $\hat{\phi}_i = 1 - \hat{W}_{M,c}$, and the estimated undercoverage rate in any given census segment $c$ is denoted as $\hat{W}_{M,c}$.
+
+These weights assign higher inflation factors to units with lower estimated probabilities (*i.e.*, households residing in segments with higher undercoverage rates), thereby compensating for the underrepresentation of specific population subgroups.
+
+Furthermore, a capping threshold restricts the non-response adjusted weights to a maximum value of 2.5 (Valliant, et al, 2018). This restriction manages the bias-variance tradeoff, as excessively large adjustments can heavily inflate weight variability and yield unstable estimates, particularly across highly disaggregated population domains (Valliant, et al, 2018).
+
+Additionally, the sum of these weights consistently recovers the estimated population size of the census universe, *i.e.*, through the aggregation:
+
+$$ \hat N = \sum\limits_{i \in s_B} w_i^{nr}\approx N $$
+
+This initial non-response adjustment stage primarily targets spatial bias associated with localized living conditions. However, as illustrated in the following figure, which displays the population age distribution across the effectively enumerated individuals, the non-response adjusted estimates, and the combined census data, this adjustment fails to mitigate age-related coverage bias.
+
+![Figure 8: Age distribution across alternative data source](images/figures/image43.png){fig-align="center" width="88%"}
+
+Therefore, using weights inversely proportional to the estimated response probability constitutes the first component of the doubly robust estimator. The second component involves calibrating these weights to known population totals or counts. Combining both components yields consistent estimates even if the response model is misspecified, provided that the auxiliary variables used in calibration correlate with the target variables. This framework is highly suited for the census context, where undercoverage exhibits differential patterns by territory, socioeconomic characteristics, age, and sex, and where available information from the combined census allows for external benchmarking constraints that enhance estimate quality. The weights obtained at this stage serve as initial factors that correct for differential undercoverage within each census segment via inverse probability weighting. This adjustment represents the primary component of the doubly robust estimator, reducing bias driven by response rate discrepancies across segments with varying spatial and socioeconomic profiles.
+
+However, these weights do not independently guarantee consistency with known population totals or completely eliminate residual non-response bias associated with age, sex, or other demographic characteristics. For this reason, the non-response adjusted weights serve as the baseline input for a subsequent calibration stage. In this phase, external benchmarking constraints from the combined census are imposed so that aggregate estimates reproduce the known demographic structure of the population.
+
+This calibration constitutes the second component of the doubly robust estimator. The combination of intra-segment non-response adjustments and calibration to population totals yields consistent estimates even under response model misspecification, as long as the auxiliary variables used in the calibration are associated with the variables of interest.
+
+This approach is highly suited for the 2023 Census context, where undercoverage displays a differential pattern across territory, socioeconomic characteristics, age, and sex, and where data from the combined census enables the application of external benchmarking constraints to improve estimate quality.
+
+## 4.7. Calibration to Combined Census Population Totals
+
+The intra-segment non-response adjustment described in the previous section corrects part of the undercoverage bias. However, the weights derived from that stage do not guarantee that aggregate estimates accurately reproduce the demographic structure of the total population. To ensure this consistency, an additional weight calibration stage is executed using the population totals obtained from the combined census as benchmarks.
+
+The control totals utilized in this process (*i.e.*, sex, age, and department) are derived from the final combined census counts. Within this methodological framework, this auxiliary information is defined as known population totals and is assumed to be free of sampling error. This specification establishes the combined census as the official reference frame, ensuring that the calibration process minimizes selection bias while guaranteeing the convergence of the microdata with institutional demographic figures.
+
+The combined census integrates fieldwork observations with administrative records, providing precise estimates of the population distribution across basic demographic variables. Specifically, population totals are available by sex, single years of age, and department of residence. These benchmarks are considered high quality and serve as external constraints during the calibration process.
+
+The calibration vector $\mathbf{x}_i=(x_{1i},....,x_{Ji})^{T}$ consists of indicator variables representing membership across these distinct demographic groups, specifically single years of age, sex, and department of residence.
+
+Under a linear distance function, calibration can be formulated as a generalized regression estimator. At this stage, the superpopulation model is defined as:
+
+$$ E_m(y_i) = \mathbf{x}_i^{\top}\boldsymbol{\beta}=\mu +\text{age}_j+\text{sex}_k +\text{deparment}_l + (\text{age}\times\text{sex}\times \text{department})_{jkl}, $$
+
+The model described above corresponds to the post-stratified estimator, which is a special case of a calibrated estimator. Therefore, the weight calibration ensures that the estimates derived from enumerated households exactly reproduce these population totals.
+
+Importantly, when the calibration variables are associated with both the response mechanism and the target variables, the resulting estimator exhibits the doubly robust property, producing consistent estimates even if one of the two underlying models is misspecified. Within the 2023 Census framework, calibrating to sex, age, and department totals assumes that the census target variables correlate with these demographic predictors. This assumption is conceptually sound given the strong relationship between these demographic variables and most social and economic characteristics collected in the census. This interpretation is fundamental to the doubly robust framework: combining the response propensity model with the superpopulation model implicit in the calibration minimizes estimation bias even under single-model misspecification.
+
+More formally, let $w_i^{nr}$ be the initial weight obtained after the intra-segment non-response adjustment. The objective of the calibration is to derive a new set of weights, $w_i=g_iw_i^{nr}$, that are as close as possible to $w_i^{nr}$ while satisfying the benchmarking constraints imposed by the known population totals (Valliant, et al, 2018). The calibrated weights are determined such that they fulfill the calibration equation:
+
+$$ \sum_{i \in s_B} w_i\mathbf{ x}_i = \mathbf{X} $$
+
+The calibration procedure is formulated as an optimization problem where a distance function between the calibrated weights and the non-response adjusted weights is minimized, subject to the aforementioned constraints. This framework corresponds to the calibration estimator proposed by Deville & Särndal (1992), which is widely utilized in official surveys conducted by NSOs.
+
+### 4.7.1 Calibration with Household-Level Weights
+
+Although the auxiliary information used for calibration is defined at the individual level, weights are constructed at the household level to ensure all members of the same household share an identical weight. This criterion preserves the internal consistency of the census data (Alexander, C. H. 1987), preventing individuals within the same household from having different weights, which could introduce discrepancies when estimating interrelated household and individual microdata attributes.
+
+Therefore, calibration is executed such that household weights reproduce individual-level population totals while satisfying the constraint that all household members receive an identical weight. To achieve this, the integrated weighting method is applied. This method requires that auxiliary variables are aggregated and averaged at the household level prior to the final weight calibration (Lemaitre, G., & Dufour, J. 1987). While this approach ensures alignment between household and individual estimates, it introduces a slight increase in weight variability (*i.e.*, inflating Kish's design effect) (Kish, L. 1965). This translates into marginally higher standard errors compared to those obtained by allowing distinct final weights for individuals within the same household.
+
+The following figure illustrates the adjustment factors derived from the calibration stage, displaying a symmetric, bell-shaped distribution centered approximately at a mean of one.
+
+![Figure 9: Distribution of calibration g-factors](images/figures/image78.png){fig-align="center" width="88%"}
+
+Similarly, the calibration adjustment factors are presented across age groups. Every age group displays an approximately bell-shaped distribution centered near one, indicating that, on average, the applied adjustments do not deviate substantially from the initial weights.
+
+However, the dispersion of these distributions varies across age groups. Some age groups exhibit distributions heavily concentrated around one, while others show flatter curves with heavier tails. This variation reflects that the calibration stage required stronger adjustments for certain age cohorts to correct for underrepresentation or overrepresentation across sex and age attributes. Specifically, intermediate age groups appear to exhibit greater dispersion in their \(g\)-factors, suggesting a more frequent need for relatively large corrections. Conversely, older age groups tend to possess distributions more tightly concentrated around one, indicating more moderate adjustments.
+
+![Figure 10: Distribution of calibration g-factors by Age group](images/figures/image57.png){fig-align="center" width="88%"}
+
+Finally, the following figure presents the joint distribution between the non-response adjusted weights ($w^{nr}$​) and the final weights ($w$) obtained after the doubly robust calibration. The color intensity represents the observational density across each region of the plot: darker areas correspond to more frequent weight combinations, whereas lighter zones represent less frequent combinations. For instance, most cases cluster around initial weight values near 1.01 to 1.05 and final weights between approximately 0.98 and 1.05. In general, this indicates that the final calibration stage does not introduce abrupt changes to the non-response adjusted weights, although it does modify specific subgroups of observations.
+
+![Figure 11: Bivariate density between non-response adjusted weights and final weights](images/figures/image70.png){fig-align="center" width="88%"}
+
+### 4.7.2 Certainty Inclusion Units
+
+Not all individuals counted in the census undergo the weighting process described above. Specific cases are assigned a weight equal to one (*i.e.*, these units strictly represent themselves), either because auxiliary information is unavailable to correct for potential undercoverage or due to unique institutional characteristics. This applies to two cases: people experiencing homelessness and residents of large collective dwellings (*e.g.*, correctional facilities).
+
+The former data is derived from the 2023 homeless population count conducted by the Ministry of Social Development (MIDES). Although traditionally referred to as a "street census," this operation does not strictly constitute a census in the same framework as the Population and Housing Census, but rather an exhaustive point-in-time count. Due to the lack of auxiliary information and the specific nature of this population, undercoverage adjustments are omitted for these individuals.
+
+For residents of collective dwellings, a threshold was established based on the size distribution of these facilities. This distribution displays a strong positive skew, as illustrated in the following plot. Therefore, individuals residing in collective dwellings with 50 or more residents are assigned a weight equal to one.
+
+![Figure 12: Distribution of the number of residents in collective dwellings](images/figures/image120.png){fig-align="center" width="88%"}
+
+This is because these facilities are relatively few, concentrate a large number of individuals, and possess unique institutional characteristics that make it methodologically unsound for them to represent any units other than themselves. In other words, it is more appropriate for these individuals to strictly represent themselves rather than being assigned weights greater than one.
+
+Additionally, prior to this stage, it was detected that a large portion of administratively sourced correctional facilities were incorrectly georeferenced. This misallocation caused some enumerated individuals to be erroneously classified between urban and rural areas, necessitating a preliminary spatial correction of their geographic locations.
+
+### 4.7.3 Units with Weights Less Than One
+
+Calibrating with a chi-squared distance function, or equivalently, utilizing a generalized regression estimator based on a linear model, can yield final weights less than one. While this outcome may appear counterintuitive in practice because it implies that certain observed units strictly underrepresent themselves, it does not compromise the asymptotic statistical properties of the estimators.
+
+In the case of the final census weights, a substantial proportion of values are less than one. This occurs because the initial non-response adjustment stage, which targeted spatial and socioeconomic biases, successfully recovered the aggregate population size but failed to mitigate coverage imbalances across age and sex attributes, as shown in Section 4.5.2 Hence, overrepresented age and sex groups required downweighting via adjustment factors below one to accurately reproduce the known demographic population structure and reduce residual demographic bias. Although household surveys can occasionally generate weights less than one, this typically occurs in a negligible proportion of cases. In survey operations, these fractions are sometimes post-processed and truncated to one for operational or cosmetic preferences rather than theoretical mandates.
+
+### 4.7.4 Hájek Estimator at the Locality Level
+
+Prior to weight calibration, the weights were adjusted using the Hájek estimator, treating localities as estimation domains. Because the Hájek estimator is ratio-based, it is technically preferred when domain sizes are random or subject to localized coverage errors. This step was necessary because previously published locality counts contained errors driven by both the record linkage algorithm used to integrate administrative records and georeferencing issues in large collective dwellings. Specifically, the administrative linkage algorithm exhibited an urbanicity bias, underrepresenting small localities and rural areas, while the census fieldwork experienced higher undercoverage rates in these territories than in larger urban centers.
+
+Additionally, as noted in the previous section, several large collective dwellings, primarily correctional facilities, were incorrectly georeferenced. Regardless of whether the combined census or the weighted census is used, locality-level population counts represent statistical estimates rather than exact parameters. For this reason, the INE implemented the weighting process in two stages.
+
+First, after correcting the microdata for the misplaced collective dwellings, weighting was executed via the doubly robust estimator described in the preceding sections. Subsequently, the resulting locality size estimates were benchmarked against the combined census results and alternative external data sources, including the number of dwellings enumerated in the previous census, available spatial indicators, and residential electricity meters from UTE (*Administración Nacional de Usinas y Trasmisiones Eléctricas*). Because UTE is the state-owned power utility holding a statutory monopoly with near-universal grid coverage across Uruguay, its customer registry serves as an exceptionally reliable proxy for occupied housing units. Validating data through external auxiliary indicators is a standard small area estimation practice to correct anomalies at highly disaggregated levels (Rao & Molina, 2015).
+
+Based on this benchmarking, localities whose estimates deviated significantly from external data sources or lacked substantive consistency received a slight additional adjustment to their non-response corrected weights. This adjustment factor was defined as the ratio between a reference locality size and the size estimated using only the non-response adjusted weights. This procedure serves as a synthetic adjustment (Brackstone, 1987) to stabilize localized estimates.
+
+The reference size for each locality was constructed by combining the weighted census estimate with information from external sources. To ensure stability, excessive absolute or relative variations relative to the 2011 Census benchmarks were restricted.
+
+### 4.7.5 Quality Control and Weight Validation
+
+The weight construction process described in the preceding sections was accompanied by quality control checks and validation procedures designed to ensure internal microdata consistency and the alignment of resulting weighted estimates. These diagnostics were executed across multiple stages, including response probability estimation, intra-segment non-response adjustments, and calibration to population totals. This phase aims to verify that the final weights effectively mitigate undercoverage bias.
+
+First, the empirical distribution of the final weights was analyzed to detect extreme values or instabilities that could compromise estimate precision. The evaluation monitored several key diagnostics: Kish's design effect, weight mean, standard deviation, minimum and maximum boundaries, percentiles of the distribution, and intra-segment weight variance.
+
+The presence of excessively large weights typically signals potential misspecification in the response probability model or constraints during the calibration stage. When outliers were detected, the corresponding census segments were audited to verify the consistency of the auxiliary variables used. This diagnostic process confirmed that the derived weights possess a stable distribution coherent with observed undercoverage levels. Furthermore, internal consistency checks verified that estimates derived from the weighted microdata exactly reproduce the benchmarking constraints utilized during calibration, specifically: total population, population by sex, population by single years of age, and population by department of residence.
+
+This control process guarantees that the weighted analytic microdata aligns with the official demographic structure derived from the combined census.
+
+## 4.8. Calibration Under Suboptimal Data Ecosystems: Constraints and Alternative Controls
+
+Regardless of the precision achieved by propensity or outcome modeling, calibration of the final weights remains a mandatory step to guarantee demographic consistency and eliminate residual sampling and non-sampling errors. In environments lacking comprehensive longitudinal administrative records, the statistical office must establish a hierarchy of alternative calibration totals. If basic administrative infrastructure exists, even if fragmented at the individual level, it should be leveraged to extract aggregate marginal counts by age groups, sex, and geographic regions, ensuring that the expanded census matrix aligns with these reliable macro level baselines.
+
+In the extreme scenario where reliable administrative registries are completely absent, consistency must be achieved by deriving calibration totals through indirect demographic estimation. These benchmark totals are computed by integrating the omission rates estimated from a robust Post Enumeration Survey with traditional demographic balancing equations. By synthesizing historical vital statistics, specifically births and deaths, and net migration flows with the census counts adjusted by the PES, the statistical office can reconstruct the theoretical target population. Calibrating the weights against these synthetic demographic benchmarks prevents the distortion of substantive variables and preserves the macro demographic coherence of the nation's final data.

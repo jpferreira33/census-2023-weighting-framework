@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4. Census Undercoverage Correction Strategy – A Weighting Framework for the 2023 Population and Housing Census</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-impact.html" rel="next">
+<link href="./03-empirical-diagnosis.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-55544a950d4a6817c1b28e0108067c53.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a058bdfa994861451361c7953b69bd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-correction-strategy.html"><span class="chapter-title">4. Census Undercoverage Correction Strategy</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Weighting Framework for the 2023 Population and Housing Census</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-introduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1. Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-census-undercoverage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2. Census undercoverage</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-empirical-diagnosis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3. Empirical Diagnosis of Census Undercoverage</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-correction-strategy.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">4. Census Undercoverage Correction Strategy</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-impact.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5. Impact of the Weighting Framework on Census Indicators</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-quality-measures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6. Quality Measures for Census Estimates</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-assumptions-limitations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7. Assumptions and Limitations of the Weighting Framework</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-user-guide-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8. User Guide for Microdata and Variance Estimation in R</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-glossary.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9. Glossary of Terms and Methodological Concepts</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-abbreviations.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Abbreviations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-references.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#weighting-objective" id="toc-weighting-objective" class="nav-link active" data-scroll-target="#weighting-objective">4.1. Weighting Objective</a></li>
+  <li><a href="#unit-of-analysis-and-weighting-unit" id="toc-unit-of-analysis-and-weighting-unit" class="nav-link" data-scroll-target="#unit-of-analysis-and-weighting-unit">4.2. Unit of Analysis and Weighting Unit</a></li>
+  <li><a href="#non-probability-sample" id="toc-non-probability-sample" class="nav-link" data-scroll-target="#non-probability-sample">4.3. Non-Probability Sample</a></li>
+  <li><a href="#doubly-robust-approach-for-weight-construction" id="toc-doubly-robust-approach-for-weight-construction" class="nav-link" data-scroll-target="#doubly-robust-approach-for-weight-construction">4.4. Doubly Robust Approach for Weight Construction</a>
+  <ul class="collapse">
+  <li><a href="#inverse-probability-weighting-ipw" id="toc-inverse-probability-weighting-ipw" class="nav-link" data-scroll-target="#inverse-probability-weighting-ipw">4.4.1 Inverse Probability Weighting (IPW)</a></li>
+  <li><a href="#superpopulation-model" id="toc-superpopulation-model" class="nav-link" data-scroll-target="#superpopulation-model">4.4.2 Superpopulation Model</a></li>
+  <li><a href="#doubly-robust-estimator" id="toc-doubly-robust-estimator" class="nav-link" data-scroll-target="#doubly-robust-estimator">4.4.3 Doubly Robust Estimator</a></li>
+  </ul></li>
+  <li><a href="#variables-used-in-the-dr-estimator-construction" id="toc-variables-used-in-the-dr-estimator-construction" class="nav-link" data-scroll-target="#variables-used-in-the-dr-estimator-construction">4.5. Variables Used in the DR Estimator Construction</a></li>
+  <li><a href="#response-probability-modeling" id="toc-response-probability-modeling" class="nav-link" data-scroll-target="#response-probability-modeling">4.6. Response Probability Modeling</a>
+  <ul class="collapse">
+  <li><a href="#propensity-model-specification" id="toc-propensity-model-specification" class="nav-link" data-scroll-target="#propensity-model-specification">4.6.1 Propensity Model Specification</a></li>
+  <li><a href="#construction-of-undercoverage-adjusted-weights" id="toc-construction-of-undercoverage-adjusted-weights" class="nav-link" data-scroll-target="#construction-of-undercoverage-adjusted-weights">4.6.2 Construction of Undercoverage-Adjusted Weights</a></li>
+  </ul></li>
+  <li><a href="#calibration-to-combined-census-population-totals" id="toc-calibration-to-combined-census-population-totals" class="nav-link" data-scroll-target="#calibration-to-combined-census-population-totals">4.7. Calibration to Combined Census Population Totals</a>
+  <ul class="collapse">
+  <li><a href="#calibration-with-household-level-weights" id="toc-calibration-with-household-level-weights" class="nav-link" data-scroll-target="#calibration-with-household-level-weights">4.7.1 Calibration with Household-Level Weights</a></li>
+  <li><a href="#certainty-inclusion-units" id="toc-certainty-inclusion-units" class="nav-link" data-scroll-target="#certainty-inclusion-units">4.7.2 Certainty Inclusion Units</a></li>
+  <li><a href="#units-with-weights-less-than-one" id="toc-units-with-weights-less-than-one" class="nav-link" data-scroll-target="#units-with-weights-less-than-one">4.7.3 Units with Weights Less Than One</a></li>
+  <li><a href="#hájek-estimator-at-the-locality-level" id="toc-hájek-estimator-at-the-locality-level" class="nav-link" data-scroll-target="#hájek-estimator-at-the-locality-level">4.7.4 Hájek Estimator at the Locality Level</a></li>
+  <li><a href="#quality-control-and-weight-validation" id="toc-quality-control-and-weight-validation" class="nav-link" data-scroll-target="#quality-control-and-weight-validation">4.7.5 Quality Control and Weight Validation</a></li>
+  </ul></li>
+  <li><a href="#calibration-under-suboptimal-data-ecosystems-constraints-and-alternative-controls" id="toc-calibration-under-suboptimal-data-ecosystems-constraints-and-alternative-controls" class="nav-link" data-scroll-target="#calibration-under-suboptimal-data-ecosystems-constraints-and-alternative-controls">4.8. Calibration Under Suboptimal Data Ecosystems: Constraints and Alternative Controls</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">4. Census Undercoverage Correction Strategy</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="weighting-objective" class="level2">
+<h2 class="anchored" data-anchor-id="weighting-objective">4.1. Weighting Objective</h2>
+<p>The empirical evidence demonstrates that observed census undercoverage was non-ignorable, concentrating within specific socio-demographic groups and geographic regions. Specifically, omission rates were higher in areas with greater socioeconomic vulnerability, within certain age groups, and in zones with operational constraints during fieldwork. Thus, the effectively enumerated population is not a representative subset of the Uruguayan population. This introduces estimation bias when analyzing observed data directly (<em>i.e.</em>, enumerated households and individuals), particularly for core census covariates such as education, housing conditions, household composition, and other socioeconomic characteristics (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.p4zt8eul95od">Bethlehem, J., 2002</a>).</p>
+<p>Under the legal and institutional framework of a national census, the theoretical inclusion probability for any given unit in the target population is exactly equal to one due to its universal and mandatory nature. However, the presence of non-ignorable, differential undercoverage disrupts this baseline assumption in practice, transforming the data generation process into an unknown mechanism where the true propensity to be effectively enumerated is bounded strictly between zero and one, becoming completely latent. Once the actual response probabilities vary across sub-populations, the effectively enumerated cohort adopts the analytical properties of a non-probability sample. This methodological shift formally justifies the adoption of a doubly robust estimation framework, which simultaneously models the latent response propensities and the structural relationships of a superpopulation to mitigate selection bias in core census parameters.</p>
+<p>To correct these imbalances, the INE developed a weighting strategy for effectively enumerated households and individuals. The objective is to minimize undercoverage bias for core census variables and produce estimates as close as possible to those from a theoretical full-coverage census. This adjustment establishes a weighting system (<em>i.e.</em>, design weights or expansion factors) for enumerated households so they represent both observed households and those unrecorded due to absent residents or omission proper (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.l0k0aa76dqu2">United Nations, 2010</a>).</p>
+<p>Weighting is applied exclusively to effectively enumerated households and their members. Individuals from administrative records are not appended to the microdata, nor are unobserved households imputed. Instead, the adjustment creates a system of weights for enumerated households so they represent observed units, units missed due to absent residents or omission proper, and within-household omission (<em>i.e.</em>, unrecorded members within contacted households).</p>
+<p>Statistically, this issue is addressed by treating the census as a non-probability sample where the response propensity of a household or individual is unknown and conditional on multiple observable and unobservable factors (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.bhb86e6ihdm5">Elliott &amp; Valliant, 2017</a>; <a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.2n88agcjif4z">Chen, Li &amp; Wu, 2020</a>). Within this framework, the enumerated population is interpreted as a non-probability sample, and undercoverage correction is achieved by modeling both the selection mechanism and the census target variables.</p>
+<p>The strategy adopted by the INE integrates two components. First, the census response probability (<em>i.e.</em>, response propensity) is modeled using available auxiliary data on undercoverage at the census segment level. Second, a superpopulation model is assumed for the census variables of interest, incorporating external information to reduce bias (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.dm07k4f0jrqm">Chambers &amp; Clark, 2012</a>). Specifically, population totals derived from the combined census (<em>i.e.</em>, integrating fieldwork data with administrative records) serve as auxiliary information to calibrate the weights, reproducing the population distribution across basic demographics such as sex, age groups, and geographic groupings (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.lywqapj1vj3y">Deville &amp; Särndal, 1992)</a>.</p>
+<p>Combining a response propensity model with a superpopulation model enables the use of a doubly robust estimator, which reduces estimation bias even if one of the two models is misspecified (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.cmdeop4kcwgu">Kang &amp; Schafer, 2007</a>; <a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.gg09lpadzva6">Kim &amp; Haziza, 2014</a>). This approach is highly suited for the 2023 Census context, given its differential undercoverage and an unknown selection mechanism for households and individuals.</p>
+<p>The final objective of the weighting system is to produce estimates consistent with the total population estimated by the combined census while preserving the internal consistency of the census microdata. This mitigates differential undercoverage bias and yields unbiased estimates for core census covariates, a task that remains impossible using the combined census alone unless naive response mechanisms are assumed.</p>
+</section>
+<section id="unit-of-analysis-and-weighting-unit" class="level2">
+<h2 class="anchored" data-anchor-id="unit-of-analysis-and-weighting-unit">4.2. Unit of Analysis and Weighting Unit</h2>
+<p>The weighting strategy adopted for the 2023 Census is based on the distinction between the observed unit, the inference unit, and the weighting unit. Census data is collected at the household and individual levels, while the estimation objective is to accurately represent the total resident population, including both effectively enumerated units and those missed due to undercoverage. Under this approach, the primary weighting unit is the enumerated household, and a weighting system is developed for each effectively enumerated household. This criterion aligns with the census fieldwork structure, where data collection is organized around dwellings and households, and undercoverage primarily manifests as total household non-response or within-household omission.</p>
+<p>Hence, all members of the same household are assigned an identical weight corresponding to their household. This decision ensures the internal consistency of the census data, preventing individuals within the same household from having different weights, which could cause discrepancies between household-level and individual-level estimates (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.vh8ne3qv1d86">Alexander, 1987</a>). Although weights are defined at the household level, the final calibration stage incorporates individual-level auxiliary information, specifically population counts by sex, age, and geographic domain derived from the combined census.</p>
+<p>This implies that the weights are adjusted so that the sum of weighted individuals reproduces the known population totals for these variables, even though the weight is shared by all household members (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.zh8ha7dlu4lp">Lemaitre &amp; Dufour, 1987</a>). This strategy is standard practice in household and integrated person surveys; <em>e.g.</em>, the Continuous Household Survey (ECH) requires equal weights for all household members to guarantee consistency across estimates.</p>
+<p>This procedure addresses two objectives simultaneously. First, it preserves the internal consistency of the census data by maintaining the observed household structure. Second, it ensures that aggregate estimates reproduce the demographic distribution of the total population, correcting for differential census undercoverage bias.</p>
+<p>The construction of weights follows a two-stage hierarchical process. In the first stage, a non-response adjustment is applied within defined geographic domains by modeling the probability that a household was effectively enumerated. In the second stage, the resulting weights undergo a calibration process to match known population counts (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.lywqapj1vj3y">Deville &amp; Särndal, 1992</a>), using the demographic structure obtained from the combined census as external benchmarking constraints. Integrating both stages yields weights consistent with the doubly robust estimation framework described above (<a href="https://www.sefac.org/epidemiologia/chen-et-al-2020-epidemiological-and-clinical-characteristics-99-cases-2019-novel">Chen et al., 2020</a>).</p>
+</section>
+<section id="non-probability-sample" class="level2">
+<h2 class="anchored" data-anchor-id="non-probability-sample">4.3. Non-Probability Sample</h2>
+<p>Due to heterogeneous undercoverage, the set of effectively enumerated households and individuals in the 2023 Census cannot be considered a representative sample of the target population. Because the propensity to be enumerated varies across units and depends on multiple factors, the observed census can be treated as a non-probability sample of the total population. Under this framework, the mechanism determining household inclusion does not follow a known sampling design, but rather a complex response process driven by operational, territorial, and socioeconomic factors (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.nczzlsels5km">Meng, 2018</a>; <a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.bhb86e6ihdm5">Elliott &amp; Valliant, 2017</a>)..</p>
+<p>The probability that a household was effectively enumerated depends on inherent household covariates (<em>e.g.</em>, geographic location and socioeconomic conditions) and external operational constraints. These operational factors include territorial accessibility, data collection mode, the scheduled number of follow-up visits based on geographic location, and the likelihood of effective enumerator contact (<a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.ak2m57zaiu8r">Groves &amp; Couper, 1998</a>).</p>
+<p>This process can be modeled via a census response probability, which represents the likelihood that a population unit was effectively observed. Since this probability is unknown, it must be estimated by assuming a specific response mechanism and leveraging available auxiliary data. The adopted framework combines response propensity modeling with external data on population structure.</p>
+<p>Specifically, a superpopulation model is assumed for the core census variables, where their finite population distribution is approximated using auxiliary covariates available for all units (<em>i.e.</em>, age, sex, and geographic location). For the 2023 Census, this auxiliary information is derived from the population totals of the combined census, which integrates fieldwork with administrative records to accurately estimate basic demographic distributions. These totals serve as external benchmarking constraints during weight calibration, ensuring that aggregate estimates reproduce the known population structure even when the analytical microdata relies strictly on effectively enumerated households.</p>
+<p>Combining a response propensity model with a superpopulation model for the variables of interest enables the use of a doubly robust estimator. This estimator reduces estimation bias even if one of the two underlying models is misspecified (<a href="https://www.scirp.org/reference/referencespapers?referenceid=3599963">Chen et al., 2020</a>; <a href="https://docs.google.com/document/d/1bJVqyTTju4Uo8rY6OaKXx0HmsMOVwAGdIASblcOSx6o/edit?pli=1&amp;tab=t.0#bookmark=id.gg09lpadzva6">Kim &amp; Haziza, 2014</a>). This approach is highly suited for the current census context, which is characterized by non-negligible undercoverage and an unknown selection mechanism.</p>
+<p>The subsequent sections detail this procedure, including response probability estimation, non-response adjustment, and the calibration of weights to known demographic counts.</p>
+</section>
+<section id="doubly-robust-approach-for-weight-construction" class="level2">
+<h2 class="anchored" data-anchor-id="doubly-robust-approach-for-weight-construction">4.4. Doubly Robust Approach for Weight Construction</h2>
+<p>Under differential census undercoverage and an unknown selection mechanism, weight construction requires explicitly modeling the census inclusion process while leveraging auxiliary information on the population structure. To achieve this, a doubly robust estimation framework is adopted (Chen et al., 2020), which is widely used for inference from non-probability samples (Kim &amp; Haziza, 2014) and for handling non-response in design-based probability surveys. For a detailed review of these methodological approaches, see Wu, C., (2022).</p>
+<p>Let <span class="math inline">\(U\)</span> be the target population of size <span class="math inline">\(N\)</span>, and let <span class="math inline">\(s_{B}\)</span> be the set of effectively enumerated units in the census. Due to census undercoverage, <span class="math inline">\(s_{B}\)</span> can be interpreted as a non-probability sample of the total population.</p>
+<p>Let <span class="math inline">\(y_{i}\)</span> be the variable of interest for each unit <span class="math inline">\(i\)</span>, and let the population total:</p>
+<p><span class="math display">\[ Y = \sum_{i \in U} y_i \]</span></p>
+<p>be the parameter of interest.</p>
+<p>The census response indicator variable for unit <span class="math inline">\(i\)</span> is defined as <span class="math inline">\(R_i = 1\)</span> if the unit was enumerated, and <span class="math inline">\(R_i = 0\)</span> otherwise. The non-response mechanism is assumed to satisfy the Missing at Random (MAR) condition (Rubin, 1976); <em>i.e.</em>, the response probability depends exclusively on observed auxiliary variables and not on the unobserved variable of interest. The MAR assumption is standard in the literature for treating non-response in both probability and non-probability surveys (Little, R. J. &amp; Rubin, D. B, 2019, Valliant, R., et al, 2018).</p>
+<p>Formalizing this condition:</p>
+<p><span class="math display">\[ P(R_i = 1 \mid y_i, \mathbf{x}_i) = P(R_i = 1 \mid \mathbf{x}_i) \]</span></p>
+<p>where <span class="math inline">\(y_i\)</span> represents the variable of interest and <span class="math inline">\(\mathbf{x}\)</span> is a vector of auxiliary covariates available for all units or defined groups, such as age, sex, and geographic regions. Under this assumption, the response probability for unit <span class="math inline">\(i\)</span> is defined as:</p>
+<p><span class="math display">\[ \phi_i = P(R_i = 1 \mid \mathbf{x}_i) \]</span></p>
+<p>which can be modeled using auxiliary data from administrative records, the census itself, or other sources available for the entire population. This approach corrects for non-response bias through weighting, calibration, or response propensity modeling techniques.</p>
+<section id="inverse-probability-weighting-ipw" class="level3">
+<h3 class="anchored" data-anchor-id="inverse-probability-weighting-ipw">4.4.1 Inverse Probability Weighting (IPW)</h3>
+<p>If the response probabilities <span class="math inline">\(\phi_i\)</span> were known, a population total estimator could be obtained via Inverse Probability Weighting (IPW). This approach weights each responding unit by the inverse of its response probability (Seaman &amp; White, 2013), and can be interpreted as an extension of the Horvitz–Thompson (HT) estimator, where inclusion probabilities are adjusted to incorporate the non-response mechanism (Särndal et al.&nbsp;1992, Kim &amp; Shao, 2013):</p>
+<p><span class="math display">\[ \hat{Y}_{IPW}= \sum_{i \in s_B} \frac{y_i}{\phi_i} \]</span></p>
+<p>In practice, <span class="math inline">\(\phi_i\)</span> is unknown and is replaced by an estimate <span class="math inline">\(\hat \phi_i\)</span> obtained from an assumed response model.</p>
+<p><span class="math display">\[ \hat{\phi}_i = \hat{P}(R_i = 1 \mid \mathbf{x}_i) \]</span></p>
+<p>The resulting estimator is:</p>
+<p><span class="math display">\[ \hat{Y}_{IPW}= \sum_{i \in s_B} \frac{y_i}{\hat{\phi}_i} = \sum_{i \in s_B} w_i^{nr}\times y_i \]</span></p>
+<p>This estimator reduces bias when the response model is correctly specified (Bethlehem, J., 2020), but it can become biased or unstable if the model fails to adequately describe the underlying response mechanism.</p>
+</section>
+<section id="superpopulation-model" class="level3">
+<h3 class="anchored" data-anchor-id="superpopulation-model">4.4.2 Superpopulation Model</h3>
+<p>Alternatively, a superpopulation model can be assumed for the variable of interest. Under this approach, the finite population is considered a realization of a hypothetical infinite population, where the values <span class="math inline">\(y_i\)</span> are treated as random variables linked to auxiliary covariates (Särndal, et al, 1992)). This relation is defined as:</p>
+<p><span class="math display">\[ E(y_i \mid \mathbf{x}_i) = m(\mathbf{x}_i) \]</span></p>
+<p>where <span class="math inline">\(m\)</span> is a method or model relating the variable of interest to the auxiliary covariates. This function is commonly referred to as the “working model” in the missing data and inference literature, emphasizing that final estimator validity depends on its correct specification (Haziza &amp; Beaumont, 2017).</p>
+<p>Under this framework, the population total can be estimated using a model-based (MB) estimator, given by:</p>
+<p><span class="math display">\[ \hat{Y}_{MB}=\sum_{i \in s_B} y_i +\sum_{i \in U-s_B} \hat{m}(\mathbf{x}_i) \]</span></p>
+<p>The model <span class="math inline">\(m\)</span>, which links the variable of interest to the auxiliary covariates, is estimated using sample <span class="math inline">\(s_{B}\)</span>, <em>i.e.</em>, the set of effectively enumerated households and individuals.</p>
+<p>Unlike model-assisted estimators, the unbiasedness of the MB estimator depends on whether the model estimated from sample <span class="math inline">\(s_{B}\)</span> remains valid for the entire population, particularly for the unobserved units (<em>i.e.</em>, the missing population) (Valliant et al., 2000). In other words, the relationship specified by the model must also hold outside the observed sample (Chambers &amp; Clark, 2012). Therefore, this estimator is consistent when the superpopulation model is correctly specified, but it can become biased if the model fails to adequately represent the relationship between <span class="math inline">\(y_{i}\)</span> and <span class="math inline">\(\mathbf{x}_{i}\)</span>.</p>
+</section>
+<section id="doubly-robust-estimator" class="level3">
+<h3 class="anchored" data-anchor-id="doubly-robust-estimator">4.4.3 Doubly Robust Estimator</h3>
+<p>The doubly robust (DR) estimator combines the IPW and MB approaches into a single framework (Chen et al., 2020):</p>
+<p><span class="math display">\[ \hat{Y}_{DR}=\sum_{i \in s_B} \frac{y_i - \hat{m}(\mathbf{x}_i)}{\hat{\phi}_i} +\sum_{i \in U}\hat{m}(\mathbf{x}_i) \]</span></p>
+<p>This estimator exhibits the double robustness property, meaning it remains consistent if at least one of the following conditions is met (Kang &amp; Schafer, 2007): the response model <span class="math inline">\(\phi _{i}\)</span> is correctly specified, or the superpopulation model <span class="math inline">\(m(\mathbf{x}_i)\)</span> is correctly specified. This property is critical in the census context, where the underlying undercoverage mechanism is not fully known.</p>
+<p>To formally demonstrate double robustness, the structure of the estimator’s bias must be analyzed. Let <span class="math inline">\(y_{i}\)</span> be the observed value and <span class="math inline">\(\hat{m}(\mathbf{x}_i)\)</span> be the superpopulation model prediction. The bias of <span class="math inline">\(\hat {Y}_{DR}\)</span> can be approximated as:</p>
+<p><span class="math display">\[ \text{B}(\hat{Y}_{DR}) \approx \sum_{i \in U} \left( 1 - \frac{R_i}{\phi_i} \right) (y_i - m(\mathbf{x}_i)) \]</span></p>
+<p>In terms of expected value, this expression demonstrates that the systematic error is the product of the specification errors from both models</p>
+<p><span class="math inline">\(E[\text{B}(\hat{Y}_{DR})] \approx \sum_{i \in U} E \left[ \frac{\phi_i }{\hat \phi_i}-1 \right] E[y_i - m(\mathbf{x}_i)]\)</span>,</p>
+<p>where <span class="math inline">\(\phi _{i}\)</span> represents the true, unknown response probability and <span class="math inline">\(\hat \phi_i\)</span> is the propensity estimated by the model. Hence, the bias approaches zero if either the propensity model is correctly specified (<em>i.e.</em>, <span class="math inline">\(\hat{\phi}_i = \phi_i\)</span>) or the superpopulation model accurately describes the target parameters (<em>i.e.</em>, <span class="math inline">\(m(\mathbf{x}_i) = E[y_i]\)</span>). This condition guarantees a drastic reduction in bias risk compared to single-model estimators.</p>
+<p>If the chosen working model <span class="math inline">\(\hat{m}(\mathbf{x}_i)\)</span> is a linear regression, then:</p>
+<p><span class="math display">\[ m(\mathbf{x}_i) = \mathbf{x}_i^{\top}\boldsymbol{\beta}, \]</span></p>
+<p>Under this specification, the DR estimator of the population total can be expressed as a weighted sum (Kim &amp; Haziza, 2014):</p>
+<p><span class="math display">\[ \hat{Y}_{DR}=\sum_{i \in s_B} w_i y_i \]</span></p>
+<p>where</p>
+<p><span class="math display">\[ w_i=w_i^{nr}\times g_i \]</span></p>
+<p>where the <span class="math inline">\(g_i\)</span> factor is given by:</p>
+<p><span class="math display">\[ g_i= 1 + (\mathbf{X} - \hat{ \mathbf{X}}_{IPW})^{T} (\sum\limits_{i\in s_B}w_i\times \mathbf{x}_i\mathbf{x}_i^T)^{-1} \mathbf{x}_i \]</span></p>
+<p>with:</p>
+<p><span class="math display">\[ \mathbf{X}=\sum\limits_{i\in U}\mathbf{x}_i \]</span> <span class="math display">\[ \hat{\mathbf{X}}_{IPW}=\sum\limits_{i\in s_B}w_i^{nr}\mathbf{x}_i \]</span></p>
+<p>In this case, the resulting weights satisfy balancing equations (<em>i.e.</em>, calibration or benchmarking equations) that exactly reproduce the totals of the auxiliary variables used as model predictors (Kim &amp; Haziza, 2014), <em>i.e.</em>:</p>
+<p><span class="math display">\[ \sum\limits_{i\in s_B} w_i\mathbf{x}_i^T=\sum\limits_{i\in U} \mathbf{x}_i^T \]</span></p>
+<p>Thus, under a linear working model, the DR estimator can be interpreted as a calibrated estimator, where weights are adjusted so that the sample <span class="math inline">\(s_{B}\)</span> reproduces known population auxiliary totals (Deville &amp; Särndal, 1992). However, the theoretical foundations differ. In the calibration framework, weights are derived by directly imposing optimization constraints on known auxiliary totals. In the doubly robust framework, the weights arise as a mathematical consequence of combining a model for the variable of interest with a model for the response mechanism. Despite this conceptual divergence, both approaches yield identical estimators when the underlying model for the target variables is linear.</p>
+</section>
+</section>
+<section id="variables-used-in-the-dr-estimator-construction" class="level2">
+<h2 class="anchored" data-anchor-id="variables-used-in-the-dr-estimator-construction">4.5. Variables Used in the DR Estimator Construction</h2>
+<p>Implementing the DR estimator requires auxiliary variables to model both census response propensities and the distribution of target variables within the total population (<em>i.e.</em>, the predictors for the superpopulation model). For the census, auxiliary variable selection was based on theoretical, empirical, and operational criteria to minimize differential undercoverage bias and improve estimate quality for core census covariates (Little &amp; Vartivarian, 2005).</p>
+<p>In general, the selected auxiliary variables fulfill at least one of the following functions:</p>
+<ul>
+<li><p>Explain the probability or propensity of a household being effectively enumerated.</p></li>
+<li><p>Correlate with the census variables of interest.</p></li>
+<li><p>Remain available for the entire population through the combined census or other auxiliary data sources (Haziza &amp; Beaumont, 2017).</p></li>
+</ul>
+<p>Simultaneously incorporating auxiliary variables related to both the response mechanism and the target census variables is essential to guarantee the properties of the doubly robust estimator.</p>
+<p>The primary auxiliary variables used to build the prediction model (<em>i.e.</em>, for calibration) correspond to the population distribution by basic demographic characteristics derived from the combined census, which integrates fieldwork observations with administrative records. Specifically, population totals were utilized by sex, single years of age, and department of residence.</p>
+<p>These totals are considered high quality because they result from integrating the census with administrative registries containing population “signs of life.” Calibrating weights to these benchmarks ensures that the estimated population accurately reproduces the known demographic structure, even when the analytical microdata relies strictly on effectively enumerated households.</p>
+<p>Although incorporating finer residential covariates (<em>e.g.</em>, locality or neighborhood) was technically feasible, they were excluded due to an “urbanicity bias” detected during the weighting process within the record linkage algorithm. Specifically, individuals appended from administrative records had a higher probability of being misallocated to larger urban centers, regardless of their actual place of residence. This behavior created inconsistencies in population counts at the locality level, particularly across scattered rural areas.</p>
+<p>In these scattered rural zones, undercoverage estimates derived from the PES, alongside survey sampling theory and INE operational evidence, indicate undercoverage levels approximately double those of urban areas (<em>i.e.</em>, around 20%).</p>
+<p>However, ad hoc estimates based strictly on the combined census yielded undercoverage levels below 4%. This result is operationally implausible given territorial access constraints and the fact that rural fieldwork generally relied on a single census visit.</p>
+<p>The following figure presents undercoverage estimates by department using alternative approximation methods:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image58.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 5: Percentage of census undercoverage by department by data source (LRBM and AR) and comparison with the PES confidence interval.</figcaption>
+</figure>
+</div>
+<p>Additionally, an alternative effect of the same algorithm was detected in Montevideo: individuals with weaker administrative record linkages (<em>i.e.</em>, those facing greater vulnerability or lower formal system integration) displayed a lower probability of inclusion in the combined census. Therefore, ad hoc undercoverage estimates derived from the combined census appeared artificially lower precisely in areas where the PES estimated the highest undercoverage rates due to complex territorial access and heavier CAPI usage. This pattern reinforces the evidence that raw combined census counts were inadequate for calibration at fine geographic scales. For this reason, calibration was restricted to geographic levels where available aggregates exhibited sufficient consistency and quality. This issue also prompted the INE to later review population counts by locality and execute a new population size estimation at that level, as described below.</p>
+<p>Integrating these covariates is critical because the PES estimates confirm that undercoverage possesses a differential structure by age, sex, and territory. Beyond demographic variables, constructing the DR estimator required incorporating auxiliary covariates linked to the territory and the fieldwork operation to model the census response mechanism. These covariates include: census segment (<em>i.e.</em>, a cluster of census blocks), data collection mode (<em>i.e.</em>, CAWI or CAPI), and the web questionnaire linkage rate within the segment.</p>
+<p>Including the census segment as the fundamental modeling unit for the response mechanism captures fine-grained spatial heterogeneity in undercoverage rates that remains unobservable using broad geographic domains (<em>e.g.</em>, departments). The web questionnaire linkage rate serves as a proxy for effective contact probability within the segment, assuming that segments with lower linkage rates also face higher omission probabilities during in-person interviews. Utilizing such a highly disaggregated scale is justified by PES empirical evidence, which demonstrates that census undercoverage concentrates heavily in areas with high socioeconomic vulnerability. Therefore, using the census segment to model non-response improves response propensity estimation and reduces bias when estimating core census variables strongly correlated with socioeconomic status, such as education, housing conditions, and household characteristics.</p>
+<p>The selected auxiliary variables are jointly utilized in both stages of the estimation procedure: first, in modeling census participation propensity through models estimating the probability of being enumerated, and second, in weight calibration by imposing benchmarking constraints to ensure consistency with known population totals.</p>
+<p>When the variables utilized in both components explain the response mechanism and correlate with the target variables, the resulting estimator exhibits doubly robust properties, reducing bias even if one of the underlying models is misspecified. For the 2023 Census, combining demographic covariates from the combined census with spatial variables from the fieldwork operation yielded a set of weights consistent with the adopted conceptual framework and suited for producing low-bias estimates for core census variables.</p>
+</section>
+<section id="response-probability-modeling" class="level2">
+<h2 class="anchored" data-anchor-id="response-probability-modeling">4.6. Response Probability Modeling</h2>
+<p>As previously described, the adopted weight construction framework requires estimating the probability that a household was effectively observed in the census. This propensity, denoted by <span class="math inline">\(\phi_i\)</span>, represents the inclusion probability in the census microdata and serves as a fundamental component for undercoverage adjustment. Because the census does not follow a randomized sampling design, inclusion probabilities are unknown and must be estimated using available auxiliary data. To achieve this, a response model is specified to approximate inclusion probabilities under the Missing at Random (MAR) assumption; <em>i.e.</em>, a household’s response propensity depends on known covariates and not on the census target variables. Under this assumption, unbiased parameter estimates can be derived from the census data.</p>
+<p>Response probability modeling is executed at the household level, as census undercoverage primarily manifests as total household non-response or fieldwork contact constraints. Therefore, all members of the same household are assumed to share the identical inclusion probability and receive the same non-response adjustment factor. The response model incorporates auxiliary variables related to population demographic characteristics as well as territorial and operational fieldwork conditions. The covariates considered include: census segment, data collection mode (<em>i.e.</em>, CAWI or CAPI), and the web questionnaire linkage rate within the segment.</p>
+<p>The LRBM utilizes the web questionnaire linkage rate as a proxy for effective contact probability within the segment, assuming that segments with lower linkage rates face greater operational difficulties and higher undercoverage levels. This reinforces the premise that effectively enumerated households do not behave as an equal-probability sample. The following figure displays the spatial distribution of undercoverage estimates derived from the LRBM at the census segment level:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image42.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 6: Distribution of undercoverage estimates by census segment</figcaption>
+</figure>
+</div>
+<p>Furthermore, the following figure shows that the distribution of undercoverage estimates by segment varies markedly across departments.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image56.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 7: Distribution of undercoverage estimates by census segment and department</figcaption>
+</figure>
+</div>
+<section id="propensity-model-specification" class="level3">
+<h3 class="anchored" data-anchor-id="propensity-model-specification">4.6.1 Propensity Model Specification</h3>
+<p>Non-response adjustment classes, defined by census segments, are utilized to estimate household response propensities. This choice is based on the assumption that if households and individuals can be grouped into clusters with similar response probabilities, non-response bias is substantially reduced (Little, 1986)). Furthermore, the covariates used to construct these non-response classes should ideally correlate with the primary census target variables, as this enhances the adjustment’s capacity to correct for estimation biases (Little &amp; Vartivarian, 2005).</p>
+<p>Census segments represent an ideal unit because they cluster households with relatively homogeneous geographic, socioeconomic, and accessibility characteristics. This homogeneity allows the model to approximate both similar response behaviors and comparable household profiles regarding the variables of interest (Bethlehem et al., 2011). Therefore, households within each census segment are assumed to exhibit homogeneous response propensities. The objective of these adjustment classes is to group units with similar response propensities and, to the extent possible, similar expected values across the target variables (Haziza &amp; Beaumont, 2017). Although target variables are unobserved for non-enumerated units (<em>i.e.</em>, non-respondents), utilizing census segments leverages available auxiliary information to approximate both dimensions.</p>
+<p>Let <span class="math inline">\(c=1,...,C\)</span> represent the non-response classes defined by census segments. The response propensity of household <span class="math inline">\(i\)</span> belonging to census segment <span class="math inline">\(c\)</span> is modeled as <span class="math inline">\(\phi_i=\phi_c \ \  \forall i \in c\)</span>. This specification implements the hypothesis that households within the same census segment exhibit similar response patterns, assuming all households within class <em>c</em> share an identical response propensity (Valliant et al., 2018).</p>
+<p>Using census segments as non-response adjustment classes optimizes the bias-variance tradeoff. The variance of the IPW estimator depends on the dispersion of propensities within the population. The variance of the weights, achieved by maximizing intra-class homogeneity, is given by:</p>
+<p><span class="math inline">\(V({w}^{nr}) = \frac{1}{N} \sum_{c=1}^{C} N_c \left( \frac{1}{\hat{\phi}_c} - 1 \right)\)</span>,</p>
+<p>where <span class="math inline">\(N_{c}\)</span> is the size of class (segment) <span class="math inline">\(c\)</span> and <span class="math inline">\(\hat{\phi }_{c}\)</span> is the estimated propensity.</p>
+<p>This formulation technically justifies using the census segment as the non-response class: maximizing intra-class homogeneity minimizes the internal variability of the weights.</p>
+<p>Furthermore, this expression supports the necessity of establishing maximum thresholds for the adjustment factors to prevent extremely low propensity values from inflating the global variance and compromising estimate stability.</p>
+</section>
+<section id="construction-of-undercoverage-adjusted-weights" class="level3">
+<h3 class="anchored" data-anchor-id="construction-of-undercoverage-adjusted-weights">4.6.2 Construction of Undercoverage-Adjusted Weights</h3>
+<p>The estimated probabilities are utilized to construct undercoverage-adjusted weights under the IPW estimator framework. The non-response adjusted weight for household <span class="math inline">\(i\)</span> is defined as:</p>
+<p><span class="math display">\[ w_i^{nr} = \frac{1}{\hat{\phi}_i} \]</span></p>
+<p>where <span class="math inline">\(\hat{\phi}_i = 1 - \hat{W}_{M,c}\)</span>, and the estimated undercoverage rate in any given census segment <span class="math inline">\(c\)</span> is denoted as <span class="math inline">\(\hat{W}_{M,c}\)</span>.</p>
+<p>These weights assign higher inflation factors to units with lower estimated probabilities (<em>i.e.</em>, households residing in segments with higher undercoverage rates), thereby compensating for the underrepresentation of specific population subgroups.</p>
+<p>Furthermore, a capping threshold restricts the non-response adjusted weights to a maximum value of 2.5 (Valliant, et al, 2018). This restriction manages the bias-variance tradeoff, as excessively large adjustments can heavily inflate weight variability and yield unstable estimates, particularly across highly disaggregated population domains (Valliant, et al, 2018).</p>
+<p>Additionally, the sum of these weights consistently recovers the estimated population size of the census universe, <em>i.e.</em>, through the aggregation:</p>
+<p><span class="math display">\[ \hat N = \sum\limits_{i \in s_B} w_i^{nr}\approx N \]</span></p>
+<p>This initial non-response adjustment stage primarily targets spatial bias associated with localized living conditions. However, as illustrated in the following figure, which displays the population age distribution across the effectively enumerated individuals, the non-response adjusted estimates, and the combined census data, this adjustment fails to mitigate age-related coverage bias.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image43.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 8: Age distribution across alternative data source</figcaption>
+</figure>
+</div>
+<p>Therefore, using weights inversely proportional to the estimated response probability constitutes the first component of the doubly robust estimator. The second component involves calibrating these weights to known population totals or counts. Combining both components yields consistent estimates even if the response model is misspecified, provided that the auxiliary variables used in calibration correlate with the target variables. This framework is highly suited for the census context, where undercoverage exhibits differential patterns by territory, socioeconomic characteristics, age, and sex, and where available information from the combined census allows for external benchmarking constraints that enhance estimate quality. The weights obtained at this stage serve as initial factors that correct for differential undercoverage within each census segment via inverse probability weighting. This adjustment represents the primary component of the doubly robust estimator, reducing bias driven by response rate discrepancies across segments with varying spatial and socioeconomic profiles.</p>
+<p>However, these weights do not independently guarantee consistency with known population totals or completely eliminate residual non-response bias associated with age, sex, or other demographic characteristics. For this reason, the non-response adjusted weights serve as the baseline input for a subsequent calibration stage. In this phase, external benchmarking constraints from the combined census are imposed so that aggregate estimates reproduce the known demographic structure of the population.</p>
+<p>This calibration constitutes the second component of the doubly robust estimator. The combination of intra-segment non-response adjustments and calibration to population totals yields consistent estimates even under response model misspecification, as long as the auxiliary variables used in the calibration are associated with the variables of interest.</p>
+<p>This approach is highly suited for the 2023 Census context, where undercoverage displays a differential pattern across territory, socioeconomic characteristics, age, and sex, and where data from the combined census enables the application of external benchmarking constraints to improve estimate quality.</p>
+</section>
+</section>
+<section id="calibration-to-combined-census-population-totals" class="level2">
+<h2 class="anchored" data-anchor-id="calibration-to-combined-census-population-totals">4.7. Calibration to Combined Census Population Totals</h2>
+<p>The intra-segment non-response adjustment described in the previous section corrects part of the undercoverage bias. However, the weights derived from that stage do not guarantee that aggregate estimates accurately reproduce the demographic structure of the total population. To ensure this consistency, an additional weight calibration stage is executed using the population totals obtained from the combined census as benchmarks.</p>
+<p>The control totals utilized in this process (<em>i.e.</em>, sex, age, and department) are derived from the final combined census counts. Within this methodological framework, this auxiliary information is defined as known population totals and is assumed to be free of sampling error. This specification establishes the combined census as the official reference frame, ensuring that the calibration process minimizes selection bias while guaranteeing the convergence of the microdata with institutional demographic figures.</p>
+<p>The combined census integrates fieldwork observations with administrative records, providing precise estimates of the population distribution across basic demographic variables. Specifically, population totals are available by sex, single years of age, and department of residence. These benchmarks are considered high quality and serve as external constraints during the calibration process.</p>
+<p>The calibration vector <span class="math inline">\(\mathbf{x}_i=(x_{1i},....,x_{Ji})^{T}\)</span> consists of indicator variables representing membership across these distinct demographic groups, specifically single years of age, sex, and department of residence.</p>
+<p>Under a linear distance function, calibration can be formulated as a generalized regression estimator. At this stage, the superpopulation model is defined as:</p>
+<p><span class="math display">\[ E_m(y_i) = \mathbf{x}_i^{\top}\boldsymbol{\beta}=\mu +\text{age}_j+\text{sex}_k +\text{deparment}_l + (\text{age}\times\text{sex}\times \text{department})_{jkl}, \]</span></p>
+<p>The model described above corresponds to the post-stratified estimator, which is a special case of a calibrated estimator. Therefore, the weight calibration ensures that the estimates derived from enumerated households exactly reproduce these population totals.</p>
+<p>Importantly, when the calibration variables are associated with both the response mechanism and the target variables, the resulting estimator exhibits the doubly robust property, producing consistent estimates even if one of the two underlying models is misspecified. Within the 2023 Census framework, calibrating to sex, age, and department totals assumes that the census target variables correlate with these demographic predictors. This assumption is conceptually sound given the strong relationship between these demographic variables and most social and economic characteristics collected in the census. This interpretation is fundamental to the doubly robust framework: combining the response propensity model with the superpopulation model implicit in the calibration minimizes estimation bias even under single-model misspecification.</p>
+<p>More formally, let <span class="math inline">\(w_i^{nr}\)</span> be the initial weight obtained after the intra-segment non-response adjustment. The objective of the calibration is to derive a new set of weights, <span class="math inline">\(w_i=g_iw_i^{nr}\)</span>, that are as close as possible to <span class="math inline">\(w_i^{nr}\)</span> while satisfying the benchmarking constraints imposed by the known population totals (Valliant, et al, 2018). The calibrated weights are determined such that they fulfill the calibration equation:</p>
+<p><span class="math display">\[ \sum_{i \in s_B} w_i\mathbf{ x}_i = \mathbf{X} \]</span></p>
+<p>The calibration procedure is formulated as an optimization problem where a distance function between the calibrated weights and the non-response adjusted weights is minimized, subject to the aforementioned constraints. This framework corresponds to the calibration estimator proposed by Deville &amp; Särndal (1992), which is widely utilized in official surveys conducted by NSOs.</p>
+<section id="calibration-with-household-level-weights" class="level3">
+<h3 class="anchored" data-anchor-id="calibration-with-household-level-weights">4.7.1 Calibration with Household-Level Weights</h3>
+<p>Although the auxiliary information used for calibration is defined at the individual level, weights are constructed at the household level to ensure all members of the same household share an identical weight. This criterion preserves the internal consistency of the census data (Alexander, C. H. 1987), preventing individuals within the same household from having different weights, which could introduce discrepancies when estimating interrelated household and individual microdata attributes.</p>
+<p>Therefore, calibration is executed such that household weights reproduce individual-level population totals while satisfying the constraint that all household members receive an identical weight. To achieve this, the integrated weighting method is applied. This method requires that auxiliary variables are aggregated and averaged at the household level prior to the final weight calibration (Lemaitre, G., &amp; Dufour, J. 1987). While this approach ensures alignment between household and individual estimates, it introduces a slight increase in weight variability (<em>i.e.</em>, inflating Kish’s design effect) (Kish, L. 1965). This translates into marginally higher standard errors compared to those obtained by allowing distinct final weights for individuals within the same household.</p>
+<p>The following figure illustrates the adjustment factors derived from the calibration stage, displaying a symmetric, bell-shaped distribution centered approximately at a mean of one.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image78.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 9: Distribution of calibration g-factors</figcaption>
+</figure>
+</div>
+<p>Similarly, the calibration adjustment factors are presented across age groups. Every age group displays an approximately bell-shaped distribution centered near one, indicating that, on average, the applied adjustments do not deviate substantially from the initial weights.</p>
+<p>However, the dispersion of these distributions varies across age groups. Some age groups exhibit distributions heavily concentrated around one, while others show flatter curves with heavier tails. This variation reflects that the calibration stage required stronger adjustments for certain age cohorts to correct for underrepresentation or overrepresentation across sex and age attributes. Specifically, intermediate age groups appear to exhibit greater dispersion in their (g)-factors, suggesting a more frequent need for relatively large corrections. Conversely, older age groups tend to possess distributions more tightly concentrated around one, indicating more moderate adjustments.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image57.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 10: Distribution of calibration g-factors by Age group</figcaption>
+</figure>
+</div>
+<p>Finally, the following figure presents the joint distribution between the non-response adjusted weights (<span class="math inline">\(w^{nr}\)</span>​) and the final weights (<span class="math inline">\(w\)</span>) obtained after the doubly robust calibration. The color intensity represents the observational density across each region of the plot: darker areas correspond to more frequent weight combinations, whereas lighter zones represent less frequent combinations. For instance, most cases cluster around initial weight values near 1.01 to 1.05 and final weights between approximately 0.98 and 1.05. In general, this indicates that the final calibration stage does not introduce abrupt changes to the non-response adjusted weights, although it does modify specific subgroups of observations.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image70.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 11: Bivariate density between non-response adjusted weights and final weights</figcaption>
+</figure>
+</div>
+</section>
+<section id="certainty-inclusion-units" class="level3">
+<h3 class="anchored" data-anchor-id="certainty-inclusion-units">4.7.2 Certainty Inclusion Units</h3>
+<p>Not all individuals counted in the census undergo the weighting process described above. Specific cases are assigned a weight equal to one (<em>i.e.</em>, these units strictly represent themselves), either because auxiliary information is unavailable to correct for potential undercoverage or due to unique institutional characteristics. This applies to two cases: people experiencing homelessness and residents of large collective dwellings (<em>e.g.</em>, correctional facilities).</p>
+<p>The former data is derived from the 2023 homeless population count conducted by the Ministry of Social Development (MIDES). Although traditionally referred to as a “street census,” this operation does not strictly constitute a census in the same framework as the Population and Housing Census, but rather an exhaustive point-in-time count. Due to the lack of auxiliary information and the specific nature of this population, undercoverage adjustments are omitted for these individuals.</p>
+<p>For residents of collective dwellings, a threshold was established based on the size distribution of these facilities. This distribution displays a strong positive skew, as illustrated in the following plot. Therefore, individuals residing in collective dwellings with 50 or more residents are assigned a weight equal to one.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/figures/image120.png" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Figure 12: Distribution of the number of residents in collective dwellings</figcaption>
+</figure>
+</div>
+<p>This is because these facilities are relatively few, concentrate a large number of individuals, and possess unique institutional characteristics that make it methodologically unsound for them to represent any units other than themselves. In other words, it is more appropriate for these individuals to strictly represent themselves rather than being assigned weights greater than one.</p>
+<p>Additionally, prior to this stage, it was detected that a large portion of administratively sourced correctional facilities were incorrectly georeferenced. This misallocation caused some enumerated individuals to be erroneously classified between urban and rural areas, necessitating a preliminary spatial correction of their geographic locations.</p>
+</section>
+<section id="units-with-weights-less-than-one" class="level3">
+<h3 class="anchored" data-anchor-id="units-with-weights-less-than-one">4.7.3 Units with Weights Less Than One</h3>
+<p>Calibrating with a chi-squared distance function, or equivalently, utilizing a generalized regression estimator based on a linear model, can yield final weights less than one. While this outcome may appear counterintuitive in practice because it implies that certain observed units strictly underrepresent themselves, it does not compromise the asymptotic statistical properties of the estimators.</p>
+<p>In the case of the final census weights, a substantial proportion of values are less than one. This occurs because the initial non-response adjustment stage, which targeted spatial and socioeconomic biases, successfully recovered the aggregate population size but failed to mitigate coverage imbalances across age and sex attributes, as shown in Section 4.5.2 Hence, overrepresented age and sex groups required downweighting via adjustment factors below one to accurately reproduce the known demographic population structure and reduce residual demographic bias. Although household surveys can occasionally generate weights less than one, this typically occurs in a negligible proportion of cases. In survey operations, these fractions are sometimes post-processed and truncated to one for operational or cosmetic preferences rather than theoretical mandates.</p>
+</section>
+<section id="hájek-estimator-at-the-locality-level" class="level3">
+<h3 class="anchored" data-anchor-id="hájek-estimator-at-the-locality-level">4.7.4 Hájek Estimator at the Locality Level</h3>
+<p>Prior to weight calibration, the weights were adjusted using the Hájek estimator, treating localities as estimation domains. Because the Hájek estimator is ratio-based, it is technically preferred when domain sizes are random or subject to localized coverage errors. This step was necessary because previously published locality counts contained errors driven by both the record linkage algorithm used to integrate administrative records and georeferencing issues in large collective dwellings. Specifically, the administrative linkage algorithm exhibited an urbanicity bias, underrepresenting small localities and rural areas, while the census fieldwork experienced higher undercoverage rates in these territories than in larger urban centers.</p>
+<p>Additionally, as noted in the previous section, several large collective dwellings, primarily correctional facilities, were incorrectly georeferenced. Regardless of whether the combined census or the weighted census is used, locality-level population counts represent statistical estimates rather than exact parameters. For this reason, the INE implemented the weighting process in two stages.</p>
+<p>First, after correcting the microdata for the misplaced collective dwellings, weighting was executed via the doubly robust estimator described in the preceding sections. Subsequently, the resulting locality size estimates were benchmarked against the combined census results and alternative external data sources, including the number of dwellings enumerated in the previous census, available spatial indicators, and residential electricity meters from UTE (<em>Administración Nacional de Usinas y Trasmisiones Eléctricas</em>). Because UTE is the state-owned power utility holding a statutory monopoly with near-universal grid coverage across Uruguay, its customer registry serves as an exceptionally reliable proxy for occupied housing units. Validating data through external auxiliary indicators is a standard small area estimation practice to correct anomalies at highly disaggregated levels (Rao &amp; Molina, 2015).</p>
+<p>Based on this benchmarking, localities whose estimates deviated significantly from external data sources or lacked substantive consistency received a slight additional adjustment to their non-response corrected weights. This adjustment factor was defined as the ratio between a reference locality size and the size estimated using only the non-response adjusted weights. This procedure serves as a synthetic adjustment (Brackstone, 1987) to stabilize localized estimates.</p>
+<p>The reference size for each locality was constructed by combining the weighted census estimate with information from external sources. To ensure stability, excessive absolute or relative variations relative to the 2011 Census benchmarks were restricted.</p>
+</section>
+<section id="quality-control-and-weight-validation" class="level3">
+<h3 class="anchored" data-anchor-id="quality-control-and-weight-validation">4.7.5 Quality Control and Weight Validation</h3>
+<p>The weight construction process described in the preceding sections was accompanied by quality control checks and validation procedures designed to ensure internal microdata consistency and the alignment of resulting weighted estimates. These diagnostics were executed across multiple stages, including response probability estimation, intra-segment non-response adjustments, and calibration to population totals. This phase aims to verify that the final weights effectively mitigate undercoverage bias.</p>
+<p>First, the empirical distribution of the final weights was analyzed to detect extreme values or instabilities that could compromise estimate precision. The evaluation monitored several key diagnostics: Kish’s design effect, weight mean, standard deviation, minimum and maximum boundaries, percentiles of the distribution, and intra-segment weight variance.</p>
+<p>The presence of excessively large weights typically signals potential misspecification in the response probability model or constraints during the calibration stage. When outliers were detected, the corresponding census segments were audited to verify the consistency of the auxiliary variables used. This diagnostic process confirmed that the derived weights possess a stable distribution coherent with observed undercoverage levels. Furthermore, internal consistency checks verified that estimates derived from the weighted microdata exactly reproduce the benchmarking constraints utilized during calibration, specifically: total population, population by sex, population by single years of age, and population by department of residence.</p>
+<p>This control process guarantees that the weighted analytic microdata aligns with the official demographic structure derived from the combined census.</p>
+</section>
+</section>
+<section id="calibration-under-suboptimal-data-ecosystems-constraints-and-alternative-controls" class="level2">
+<h2 class="anchored" data-anchor-id="calibration-under-suboptimal-data-ecosystems-constraints-and-alternative-controls">4.8. Calibration Under Suboptimal Data Ecosystems: Constraints and Alternative Controls</h2>
+<p>Regardless of the precision achieved by propensity or outcome modeling, calibration of the final weights remains a mandatory step to guarantee demographic consistency and eliminate residual sampling and non-sampling errors. In environments lacking comprehensive longitudinal administrative records, the statistical office must establish a hierarchy of alternative calibration totals. If basic administrative infrastructure exists, even if fragmented at the individual level, it should be leveraged to extract aggregate marginal counts by age groups, sex, and geographic regions, ensuring that the expanded census matrix aligns with these reliable macro level baselines.</p>
+<p>In the extreme scenario where reliable administrative registries are completely absent, consistency must be achieved by deriving calibration totals through indirect demographic estimation. These benchmark totals are computed by integrating the omission rates estimated from a robust Post Enumeration Survey with traditional demographic balancing equations. By synthesizing historical vital statistics, specifically births and deaths, and net migration flows with the census counts adjusted by the PES, the statistical office can reconstruct the theoretical target population. Calibrating the weights against these synthetic demographic benchmarks prevents the distortion of substantive variables and preserves the macro demographic coherence of the nation’s final data.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-empirical-diagnosis.html" class="pagination-link" aria-label="3. Empirical Diagnosis of Census Undercoverage">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">3. Empirical Diagnosis of Census Undercoverage</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-impact.html" class="pagination-link" aria-label="5. Impact of the Weighting Framework on Census Indicators">
+        <span class="nav-page-text"><span class="chapter-title">5. Impact of the Weighting Framework on Census Indicators</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>A Weighting Framework for the 2023 Population and Housing Census · Instituto Nacional de Estadística (INE), Uruguay</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

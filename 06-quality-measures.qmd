@@ -1,0 +1,93 @@
+# 6. Quality Measures for Census Estimates
+
+Under the design-based inference paradigm (*i.e.*, utilizing probability sampling), estimate quality is quantified through the standard error (SE), which measures estimate variability across samples. The SE depends, among other factors, on the sampling design and the estimation method used. In contrast, when working with non-probability or voluntary samples, as is the case with effectively enumerated households, estimates can exhibit selection bias because inclusion probabilities are unknown and uncontrolled by design. Within this framework, applied methodologies (*e.g.*, DR estimators) minimize this bias through response propensity and calibration modeling. Therefore, estimate quality is conceptually evaluated via the mean squared error (MSE), which incorporates both the variance and the residual bias of the estimator:
+
+$\text{MSE}(\hat \theta)= \text{SE}^2(\hat \theta) + \text{Bias}(\hat \theta)^2$,
+
+In practice, residual bias is unknown and highly difficult to estimate. Precision measures are therefore typically constructed solely from the estimated variance (*i.e.*, the squared SE) of the estimator, assuming that residual bias represents a relatively negligible fraction of the mean squared error. The technical challenge rests on obtaining a reasonable approximation of the SE to derive standard quality benchmarks such as the coefficient of variation (CV) and confidence intervals.
+
+In standard survey applications, SEs for DR estimators are computed via resampling methods (*e.g.*, Bootstrap or Jackknife) to capture all underlying sources of variance, including those stemming from the response propensity and superpopulation models. However, the 2023 Census framework introduces two primary constraints. First, the non-response adjustment relies on operational indicators observed at the segment level (*e.g.*, the CAWI linkage rate), which act as predefined adjustment parameters in the process. Because this phase does not require the iterative re-estimation of complex probabilistic models, the variance associated with this stage is inherently stable, meaning resampling methods provide no significant gains in capturing additional variability.
+
+Second, the large-scale microdata, exceeding three million records, renders resampling methods computationally prohibitive for both production and subsequent analytical use by external users. For this reason, variance approximation relies on an equivalent sampling design engineered to reflect the primary sources of variability within the data. Specifically, the framework accounts for the following elements:
+
+  - The cluster unit is defined at the household level.
+
+  - Because the census coverage rate is exceptionally high in sampling terms, a finite population correction (fpc) factor is incorporated.
+
+  - The non-response adjustment was executed at the census segment level, with segments exhibiting varying response rates.
+
+  - Weight dispersion introduces an additional source of design variability.
+
+Accounting for these sources, an equivalent stratified cluster sampling design is adopted, stratified at the census segment level with unequal selection probabilities. This framework yields a robust approximation of final estimator variances. This approach is known as the ultimate cluster method (Hansen, et al., 1953). This procedure is widely used in official statistics to simplify variance estimation in complex designs, allowing the variability between primary sampling units (PSUs) to capture the total design variance (Wolter, 2007).
+
+Formally, the variance estimation $\text{SE}^{2}$ for the total of any given variable is given by:
+
+$$ \text{SE}^2(\hat Y)=\sum\limits_{c=1}^C\frac{m_c(1-\hat\phi_c)}{m_c(m_c-1)}\sum\limits_{i \in s_{B_{c}}}(\hat Y_{ci}-\hat{\bar{ Y}}_c)^2 $$
+
+where:
+
+$\hat Y=$ is the estimated total of the variable $Y$
+
+$m_c=$ is the number of enumerated households belonging to segment $c$
+
+$s_{B_c}=$ indicates the non-probability sample (*i.e.*, the enumerated population) belonging to segment $c$
+
+$\hat\phi_c=$ is the estimated sampling fraction in segment $c$
+
+$w_i$ = s the final weight of unit (household) $i$ and
+
+$$ \hat Y_{ci}=\sum_{k\in s_{B_{ci}}}w_{ik} \times y_{ik} $$
+
+where $y_{ik}$ is the value observed for variable $y$ for person $k$ belonging to household $i$ within segment $c$ and
+
+$$ \hat{\bar Y}_c=m_c^{-1}\sum_{i \in s_{B_c}}\hat Y_{ci} $$
+
+### 6.1. Confidence Intervals
+
+The standard error (SE) is the fundamental input for constructing confidence intervals (CIs), which quantify the uncertainty associated with a point estimate and support inferences regarding unknown population parameters. A CI defines a range of values centered around the point estimate within which the true parameter value is expected to lie with a specified level of confidence.
+
+The width of a CI is determined by two components: estimate precision (*i.e.*, quantified via the SE) and the chosen confidence level (*e.g.*, 66%, 95%, or 99%). From a technical standpoint, the interval is computed by multiplying the SE by a critical value, $z$, derived from the assumed probability distribution (*i.e.*, typically the standard normal distribution).
+
+To provide an illustrative example, consider the estimated percentage of households with at least one unmet basic need (UBN). Suppose that the point estimate for a given locality is 30% with an SE of 0.8%.
+
+A 66% CI for the true proportion of households with a UBN would be:
+
+$30\% \pm 0,8\%$.
+
+yielding a range between 29.2% and 30.8%.
+
+A 95% CI would be:
+
+$$ 30\% \pm 1,96 \times 0,8\% $$
+
+$30\% \pm 1,6\%$,
+
+positioning the range between 28.4% and 31.6%.
+
+Under a frequentist framework, the correct interpretation of this latter interval implies that if the estimation process were replicated under identical conditions across a large number of independent samples, approximately 95% of the constructed intervals would contain the true, unknown population parameter for UBN incidence. This example demonstrates that demanding a higher confidence level (*e.g.*, shifting from 66% to 95%) requires a wider interval to ensure parameter containment. Therefore, a narrower interval reflects greater precision in the indicator estimate.
+
+### 6.2. Coefficient of Variation
+
+The coefficient of variation (CV) is a measure of relative precision that supports quality comparisons across estimates with different units of measurement or magnitudes. The CV is computed as the ratio of the standard error (SE) to the point estimate and is typically expressed as a percentage:
+
+$$ CV=\frac{\text{standar error}}{\text{point estimate}}\times 100 $$
+
+A smaller CV indicates greater estimate precision. The primary advantage of the CV is that it frames the magnitude of the error relative to the scale of the parameter being measured. For instance, an SE of 1,000 individuals is negligible when estimating the total population of a country but critical when estimating the population of a small locality.
+
+Importantly, the CV becomes problematic when the estimate is close to zero, such as in low-prevalence indicators. In these scenarios, the CV tends to inflate artificially, losing its utility as a reliable quality metric. For low-prevalence indicators, precision should be evaluated comprehensively by examining the CV alongside the SE and the width of the confidence interval.
+
+**Quality Evaluation Scale**
+
+In accordance with official INE institutional standards, the following evaluation scale defines whether an estimate possesses sufficient stability for publication:
+
+  - Excellent: $CV < 5\%$. The estimate exhibits an optimal precision level.
+
+  - Very Good: $5\% \leq CV < 10\%$. The estimate is highly reliable.
+
+  - Good: $10\% \leq CV < 15\%$. The estimate is robust for general analysis.
+
+  - Acceptable: $15\% \leq CV < 25\%$. The estimate features moderate precision.
+
+  - Use with Caution: $25\% \leq CV < 35\%$. The estimate exhibits significant variability; its application is recommended strictly for descriptive purposes while explicitly noting its instability.
+
+  - Do Not Publish: $CV \geq 35\%$. The estimate is statistically unstable, and its dissemination could lead to erroneous conclusions

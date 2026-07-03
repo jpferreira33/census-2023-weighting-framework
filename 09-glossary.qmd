@@ -1,0 +1,51 @@
+# 9. Glossary of Terms and Methodological Concepts
+
+To ensure terminological consistency regarding this methodology and to facilitate microdata management, this section details the foundational concepts utilized throughout the weighting process.
+
+  - **Administrative Enumeration:** The process of appending individuals to the census database using official administrative registries (*e.g.*, social security, health, and education databases) when they could not be contacted or were omitted during fieldwork.
+
+  - **Benchmarking:** The final alignment of weights to ensure that aggregate estimates match known reference population totals exactly.
+
+  - **Coefficient of Variation (CV):** A measure of relative precision expressed as a percentage.
+
+  - **Combined Census:** A census approach that integrates traditional fieldwork enumeration (in-person and web interviews) with administrative record data to achieve an aggregate population count estimate.
+
+  - **Doubly Robust (DR) Estimator:** An estimation framework that combines a response mechanism model (propensities) with a predictive superpopulation model. Its primary property is consistency: the estimator remains valid if at least one of the two models is correctly specified.
+
+  - **Estimator Bias:** The systematic difference between the expected value of an estimator and the true value of the population parameter.
+
+  - **Finite Population Correction (FPC):** An adjustment factor that reduces the estimated variance when the sample represents an exceptionally high fraction of the total universe.
+
+  - **Hot-Deck Imputation**: A non-response treatment method that completes missing data by assigning values from an observed unit (a donor) sharing similar characteristics with the omitted unit.
+
+  - **Institutional Visibility Bias:** A data collection distortion where higher socioeconomic strata with greater state interaction are more likely to appear in administrative records than vulnerable or informal sectors.
+
+  - **Inverse Probability Weighting (IPW):** An estimation framework that assigns each responding unit a weight equal to the inverse of its response propensity, allowing observed units to represent omitted ones.
+
+  - **Kish's Design Effect:** A factor measuring the increase in the standard error of an estimate due to unequal weighting compared to a simple random sampling design.
+
+  - **Linkage Failure:** The technical inability to associate an individual's administrative record with a specific housing unit or household. This generates records that float geographically at aggregate levels (*e.g.*, locality or department) and lack a defined household structure.
+
+  - **Linkage Rate-Based Model (LRBM):** A predictive model that utilizes the web census (CAWI) linkage rate within a segment as a proxy for localized contact difficulty to correct for undercoverage in that stratum.
+
+  - **Mean Squared Error (MSE)**: A total quality metric computed as the sum of the variance and the squared bias of the estimator.
+
+  - **Missing at Random (MAR):** An assumption stating that the probability of data being missing (undercoverage) depends on observed covariates within the dataset and not on the unobserved values of the target variable itself.
+
+  - **Model-Based (MB) Estimator:** An approach that utilizes a predictive model to estimate population totals based on the relationship between auxiliary covariates and the target variable observed in the sample.
+
+  - **Primary Sampling Unit (PSU):** The basic unit selected in the first stage of a complex sampling design. Under this equivalent design framework, the PSU is defined at the household level. It is a critical component for standard error computation because the observed variability between PSUs approximates the total variance of the final estimates.
+
+  - **Response Propensity:** The estimated probability that a household effectively participates in the census, conditional on its spatial and operational characteristics.
+
+  - **Signs of Life (SOL):** Evidence of an individual's recent activity within state administrative records (*e.g.*, employment, healthcare, or education). It serves as a technical criterion to validate usual residence and determine inclusion in the final combined census counts.
+
+  - **Standard Error (SE):** A measure of estimate variability that quantifies how much estimates vary from sample to sample.
+
+  - **Ultimate Cluster Method:** A procedure to simplify variance estimation in complex designs by using the variability between PSUs (households) within each stratum (segment) to capture the total design variance.
+
+  - **Urbanicity Bias:** A systematic geographic misallocation error that tends to underrepresent small localities and rural areas in favor of denser urban centers due to the higher availability of administrative signals or interactions in the latter.
+
+  - **Weight:** A numerical value assigned to each observed unit (household or person) indicating how many units of the target population it represents.
+
+  - **Working Model:** The specific mathematical formulation (*e.g.*, linear or logistic regression) chosen to operationalize a phenomenon. It is termed a "working model" because it serves as the operational tool assumed to be valid for executing statistical inference.
